@@ -1,0 +1,25 @@
+{
+ "hypothesis": "H2",
+ "when": "2026-12-05 20:14:39+0000",
+ "falsifier": "falsify_h2_broken.py",
+ "falsifier_sha256": "3f1704e7edb620af",
+ "candidate": "broken_2k",
+ "m": 2,
+ "r": 0,
+ "engine": "sympy 1.14.0",
+ "family": {
+  "x": "k",
+  "y": "2*k",
+  "z": "3*k"
+ },
+ "symbolic_ok": false,
+ "k_min": 1,
+ "symbolic_residual": "-1/(6*k)",
+ "k_checked": 0,
+ "verdict": "FALSIFIED",
+ "measured": 1,
+ "threshold": 1,
+ "detail": "counterexample at k=1: sum 11/6 != 4/2",
+ "exit": 0,
+ "stderr_tail": ""
+}

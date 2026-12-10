@@ -1,0 +1,52 @@
+{
+ "probe": "M-01: {2..29}-smooth (u,v) bound raised from 30 to 100 inside the same L = 61,616,126 array",
+ "search": {
+  "u,v": "1..100, smooth over {2,3,5,7,11,13,17,19,23,29}, gcd(u,v)=1",
+  "d": "divisors of 210·p, d ≤ 999, d ≡ 3 mod 4",
+  "M": "M_lift | 840·L",
+  "L": 61616126
+ },
+ "new_families": 1737,
+ "verification": "1737/1737 SURVIVED (SymPy 1.14.0, in-process, every k ≤ 200)",
+ "total_composite_families": 4054,
+ "per_class": [
+  {
+   "class": 1,
+   "uncovered_L": 0.377048,
+   "coverage_pct": 90.8731,
+   "marks": 624
+  },
+  {
+   "class": 121,
+   "uncovered_L": 0.315025,
+   "coverage_pct": 92.3608,
+   "marks": 617
+  },
+  {
+   "class": 169,
+   "uncovered_L": 0.325016,
+   "coverage_pct": 93.0257,
+   "marks": 569
+  },
+  {
+   "class": 289,
+   "uncovered_L": 0.347038,
+   "coverage_pct": 92.2016,
+   "marks": 582
+  },
+  {
+   "class": 361,
+   "uncovered_L": 0.381559,
+   "coverage_pct": 91.1689,
+   "marks": 620
+  },
+  {
+   "class": 529,
+   "uncovered_L": 0.303702,
+   "coverage_pct": 93.3498,
+   "marks": 563
+  }
+ ],
+ "mean_pct": 92.1633,
+ "previous_pct": 91.3562
+}

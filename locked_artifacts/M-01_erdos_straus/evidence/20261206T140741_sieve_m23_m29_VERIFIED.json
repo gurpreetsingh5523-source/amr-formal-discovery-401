@@ -1,0 +1,66 @@
+{
+ "probe": "union sieve m in {23,29} — VERIFIED (SymPy, investigations venv)",
+ "candidate_files": 78,
+ "distinct_families": 24,
+ "verified": "all candidate files returned SURVIVED",
+ "coverage": [
+  {
+   "class": 1,
+   "before": 51.99,
+   "n23": 1,
+   "m23": 4.35,
+   "n29": 3,
+   "m29": 10.34,
+   "after": 58.83
+  },
+  {
+   "class": 121,
+   "before": 66.05,
+   "n23": 1,
+   "m23": 4.35,
+   "n29": 4,
+   "m29": 13.79,
+   "after": 72.01
+  },
+  {
+   "class": 169,
+   "before": 62.59,
+   "n23": 2,
+   "m23": 8.7,
+   "n29": 2,
+   "m29": 6.9,
+   "after": 68.2
+  },
+  {
+   "class": 289,
+   "before": 70.9,
+   "n23": 1,
+   "m23": 4.35,
+   "n29": 1,
+   "m29": 3.45,
+   "after": 73.13
+  },
+  {
+   "class": 361,
+   "before": 55.42,
+   "n23": 1,
+   "m23": 4.35,
+   "n29": 3,
+   "m29": 10.34,
+   "after": 61.77
+  },
+  {
+   "class": 529,
+   "before": 62.9,
+   "n23": 2,
+   "m23": 8.7,
+   "n29": 3,
+   "m29": 10.34,
+   "after": 69.63
+  }
+ ],
+ "mean_before": 61.64,
+ "mean_after": 67.26,
+ "method": "uncovered fraction factorises over coprime prime groups (CRT); coverage per class = distinct r0 covered / m",
+ "correction": "an earlier write of 78.7% came from grouping ids that did not contain r0; withdrawn"
+}

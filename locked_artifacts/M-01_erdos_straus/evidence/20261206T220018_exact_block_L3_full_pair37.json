@@ -1,0 +1,38 @@
+{
+ "probe": "exact L3 block with the complete 37\u00b7q harvest (5,578 pairs, all verified)",
+ "pair37_verified": 5578,
+ "exact_block_rows": [
+  {
+   "class": 1,
+   "uncovered_L3": 0.312208,
+   "exact_block_pct": 68.7792
+  },
+  {
+   "class": 121,
+   "uncovered_L3": 0.249179,
+   "exact_block_pct": 75.0821
+  },
+  {
+   "class": 169,
+   "uncovered_L3": 0.239912,
+   "exact_block_pct": 76.0088
+  },
+  {
+   "class": 289,
+   "uncovered_L3": 0.266829,
+   "exact_block_pct": 73.3171
+  },
+  {
+   "class": 361,
+   "uncovered_L3": 0.286636,
+   "exact_block_pct": 71.3364
+  },
+  {
+   "class": 529,
+   "uncovered_L3": 0.234073,
+   "exact_block_pct": 76.5927
+  }
+ ],
+ "exact_block_mean_pct": 73.5194,
+ "families_in_store": 11169
+}

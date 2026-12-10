@@ -1,0 +1,106 @@
+{
+ "annex": "Cycle 76 multiplier annex for H-2026-1210-M03-NEWTON-ROOT",
+ "status": "INCONCLUSIVE - diagnostic record only; no orbit is certified and no initial condition was written",
+ "what_is_proved": "At the three N = 32 stationary roots of the scale-normalised constrained Maupertuis system, the Lagrange multiplier of the scale constraint is non-zero while the multipliers of the two symmetry constraints are zero to about 1e-13. Stationarity therefore cannot be satisfied with the loop held at the seed's scale, so the root is an off-shell stationary point of the constrained functional rather than the target periodic orbit.",
+ "what_is_not_proved": "Nothing about any unequal-mass periodic orbit. No certificate, no promotion, no initial-condition file. The equal-mass orbits certified elsewhere in this repository are unaffected.",
+ "system": {
+  "unknowns": "12N Fourier coefficients plus 3 Lagrange multipliers",
+  "constraints": {
+   "scale": "mean(K) - mean(K_seed)",
+   "angular_momentum": "mean(Lz)",
+   "phase": "sine coefficient B_1 of body 0, x component, minus its seed value"
+  },
+  "solver": "scipy.optimize.root, method='hybr', finite-difference Jacobian, tolerance 1e-10",
+  "note": "no L-BFGS-B and no gradient descent was used at any point"
+ },
+ "runs": [
+  {
+   "m3": 1.1,
+   "N": 32,
+   "seed_file": "ic_fig8_hi_2_m11.json",
+   "residual_norm": 8.901395206415809e-12,
+   "lambda_scale": -0.002586428079553983,
+   "lambda_Lz": 7.09955249367386e-14,
+   "lambda_phase": 8.872014918000162e-14,
+   "constraint_residuals": {
+    "c1_scale": -1.7976731214730535e-12,
+    "c2_Lz": 1.2380374503351277e-13,
+    "c3_phase": 0.0
+   },
+   "T_recovered": 6.185515184475252,
+   "T_seed": 6.328160906929688,
+   "period_sane": true,
+   "shooting_closure": 0.5074439788607064,
+   "jacobian_condition": 3013663991334.557,
+   "pre_solve_rank": "387/387",
+   "pre_solve_condition": 23543.45226029286,
+   "function_evaluations": 3165
+  },
+  {
+   "m3": 1.05,
+   "N": 32,
+   "seed_file": "ic_fig8_hi_2_m105.json",
+   "residual_norm": 7.758935562353849e-12,
+   "lambda_scale": -0.0007909765012686639,
+   "lambda_Lz": 6.280568858886243e-15,
+   "lambda_phase": -4.5129674425203143e-13,
+   "constraint_residuals": {
+    "c1_scale": -6.23856521997368e-12,
+    "c2_Lz": 9.835188219398106e-14,
+    "c3_phase": 0.0
+   },
+   "T_recovered": 6.3143034835880245,
+   "T_seed": 6.330031205129311,
+   "period_sane": true,
+   "shooting_closure": 0.29956202721642045,
+   "jacobian_condition": 5731686866896.409,
+   "pre_solve_rank": "387/387",
+   "pre_solve_condition": 13872.068909034128,
+   "function_evaluations": 1979
+  },
+  {
+   "m3": 0.95,
+   "N": 32,
+   "seed_file": "ic_fig8_lo_2_m095.json",
+   "residual_norm": 5.2954803671733525e-12,
+   "lambda_scale": 0.000439989225048794,
+   "lambda_Lz": 3.3091040285278915e-14,
+   "lambda_phase": 1.2130027237889264e-13,
+   "constraint_residuals": {
+    "c1_scale": -7.105427357601002e-13,
+    "c2_Lz": -3.716124630237516e-13,
+    "c3_phase": 0.0
+   },
+   "T_recovered": 6.251664687841766,
+   "T_seed": 6.2459326753043625,
+   "period_sane": true,
+   "shooting_closure": 0.34959706110491373,
+   "jacobian_condition": 3143850459010.449,
+   "pre_solve_rank": "387/387",
+   "pre_solve_condition": 20935.35397905483,
+   "function_evaluations": 2770
+  }
+ ],
+ "truncation_control": {
+  "N32_closures": {
+   "m3_1.10": 0.507444,
+   "m3_1.05": 0.299562,
+   "m3_0.95": 0.349597
+  },
+  "N64_closures": {
+   "m3_1.10": 1.777919,
+   "m3_1.05": 0.300527,
+   "m3_0.95": 0.34285
+  },
+  "reading": "A Fourier truncation artefact would shrink as N grows. The closures instead stay flat (0.2996 to 0.3005 and 0.3496 to 0.3429) or worsen (0.5074 to 1.7779), so the discrepancy is a property of the constrained functional, not of the discretisation."
+ },
+ "diagnostic_rule": "A non-zero scale-constraint Lagrange multiplier combined with an N-doubling closure check diagnoses an off-shell constrained stationary branch rather than a true Newtonian periodic orbit.",
+ "provenance": {
+  "source": "M-03_three_body_orbits/work/newton_root_multipliers.json",
+  "parent_receipt": "M-03_three_body_orbits/evidence/20261210T_newton_stationary_root.json",
+  "generator": "M-03_three_body_orbits/work/newton_stationary_root.py",
+  "seed": 5,
+  "locked_verifier_invoked": false,
+  "claims_without_evidence": 0
+ }
+}

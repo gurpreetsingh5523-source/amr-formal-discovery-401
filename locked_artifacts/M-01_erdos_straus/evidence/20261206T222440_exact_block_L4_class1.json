@@ -1,0 +1,18 @@
+{
+ "probe": "exact block extended to L4 = L3\u00b741 = 2,897,621,557,402 for class 1",
+ "layers": 47027,
+ "store_families": 12161,
+ "harvest41q": {
+  "verified": 72,
+  "survived": 72
+ },
+ "class1": {
+  "uncovered_L3": 0.312208,
+  "exact_block_L3_pct": 68.7792,
+  "uncovered_L4": 0.28930119788783065,
+  "exact_block_L4_pct": 71.0699,
+  "exact_L4_plus_prime_crt_pct": 90.877,
+  "prime_chain": "p \u2265 43 with modulus exactly 840\u00b7p (41 moved inside the block)",
+  "k41_dropped_from_chain": 3
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "probe": "M-01 exact union — full SymPy verification of all 600 composite families + exact L = 61,616,126 enumeration",
+ "verification": {
+  "families": 600,
+  "survived": 600,
+  "engine": "verifier.py one() in-process, SymPy 1.14.0, every k <= 200"
+ },
+ "L": 61616126,
+ "method": "per class: numpy bool array of length L, mark covered[t0::m] for every verified family whose modulus m divides L (single primes 11,13,17,19,23,29; pairs 143,323,667; the 600 composite families m in {26,286,442,494,598,754}), uncovered_L = 1 - mean, then multiply the independent coprime factors: the three pair blocks (31,37),(41,43),(47,53) each with its Δ correction, and every prime p >= 59",
+ "per_class": [
+  {
+   "class": 1,
+   "uncovered_pct": 10.511,
+   "coverage_pct": 89.489,
+   "uncovered_L": 0.43423,
+   "marks": 122
+  },
+  {
+   "class": 121,
+   "uncovered_pct": 9.4601,
+   "coverage_pct": 90.5399,
+   "uncovered_L": 0.390116,
+   "marks": 118
+  },
+  {
+   "class": 169,
+   "uncovered_pct": 8.1226,
+   "coverage_pct": 91.8774,
+   "uncovered_L": 0.378527,
+   "marks": 121
+  },
+  {
+   "class": 289,
+   "uncovered_pct": 9.5523,
+   "coverage_pct": 90.4477,
+   "uncovered_L": 0.425086,
+   "marks": 122
+  },
+  {
+   "class": 361,
+   "uncovered_pct": 10.2335,
+   "coverage_pct": 89.7665,
+   "uncovered_L": 0.442152,
+   "marks": 118
+  },
+  {
+   "class": 529,
+   "uncovered_pct": 8.2709,
+   "coverage_pct": 91.7291,
+   "uncovered_L": 0.377713,
+   "marks": 120
+  }
+ ],
+ "mean_pct": 90.6416,
+ "previous_defensible_pct": 89.736,
+ "crossed_90": true,
+ "superseded": "a first run of this enumeration printed 18.26% because the glob pointed at the case directory instead of candidates/, so every single-prime family was silently missing; fixed before any figure was recorded",
+ "removed_provisional_files": [
+  "20261206T192539_nondivisor_lift_and_exact_union.json"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "hypothesis": "H3",
+ "when": "2026-12-06 15:55:39+0000",
+ "falsifier": "falsify_h3_hard840.py",
+ "falsifier_sha256": "3557e290f3cbe2a8",
+ "candidate": "hard840_r1",
+ "m": 840,
+ "r": 1,
+ "engine": "sympy 1.14.0",
+ "family": {
+  "x": null,
+  "y": null,
+  "z": null
+ },
+ "symbolic_ok": null,
+ "k_min": 1,
+ "verdict": "INCONCLUSIVE",
+ "measured": 0,
+ "threshold": 1,
+ "detail": "no candidate family supplied yet — nothing exists to falsify",
+ "exit": 0,
+ "stderr_tail": ""
+}

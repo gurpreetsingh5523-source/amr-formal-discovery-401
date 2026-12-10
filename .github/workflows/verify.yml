@@ -1,0 +1,36 @@
+name: verify
+
+# Verifies the release exactly the way a reader would: locked SHA-256 hashes first,
+# then a standalone Lean 4.36.0 kernel compile of every certificate, then a
+# sorry/axiom audit. No network access is needed beyond the Lean toolchain download.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the pinned Lean toolchain with elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "$(cat lean/lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show toolchain version
+        run: lean --version
+
+      - name: Verify locked SHA-256 manifest and Lean certificates
+        run: bash scripts/verify_all_401.sh 2>&1 | tee verify_ci.log; exit ${PIPESTATUS[0]}
+
+      - name: Upload verification log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-log
+          path: verify_ci.log

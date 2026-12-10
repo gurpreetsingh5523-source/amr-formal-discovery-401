@@ -1,0 +1,33 @@
+{
+ "generated": "2026-12-07T22:37:14",
+ "seed": 20261207,
+ "caps": "100 candidates per arm, identical seed, no solver calls",
+ "baseline_arm": {
+  "hypotheses": 100,
+  "accepted_exact": 0,
+  "accepted_independent": 0,
+  "accept_rate_pct": 0.0,
+  "wilson95": [
+   0.0,
+   3.7
+  ]
+ },
+ "mutated_arm": {
+  "hypotheses": 100,
+  "accepted_exact": 100,
+  "accepted_independent": 100,
+  "accept_rate_pct": 100.0,
+  "wilson95": [
+   96.3,
+   100.0
+  ]
+ },
+ "delta_points": 100.0,
+ "verification_gate": "accepted only if exact integrality AND independent integer re-check for k=1..300 both pass",
+ "failure_rules_used": [
+  "accepted",
+  "duplicate_coverage",
+  "no_split_in_id"
+ ],
+ "honest_note": "this measures the hypothesis generator, not the Erd\u0151s\u2013Straus problem; a high accept rate means the generator stops wasting candidates, nothing more."
+}

@@ -1,0 +1,96 @@
+{
+ "document": "M-03 unequal-mass continuation: eight measured formulations, none certifies an orbit at 1e-12",
+ "target": "figure-eight family planar three-body periodic orbits with m3 = 1.10, 1.05, 0.95 and m1 = m2 = 1",
+ "certification_gate": "closure, dE and dL strictly below 1e-12 with period_sane true under the locked 30-digit verifier (verifier_hp_unequal.py, lock #48)",
+ "outcome": {
+  "certified_orbits": 0,
+  "initial_condition_files_written": 0,
+  "verdict": "INCONCLUSIVE"
+ },
+ "formulations": [
+  {
+   "order": 1,
+   "formulation": "collocation-shoot hybrid",
+   "hypothesis_id": "H-2026-1208-M03-HYBRID-COLLOC-SHOOT",
+   "status": "inconclusive",
+   "statement": "One full-state collocation Newton step, mapped back to (y0, T) with a 1% period trust region and a damping ladder, lowers the exact-shooting closure.",
+   "evidence": "M-1 evidence: M-01_erdos_straus/evidence/20261209T_wave4_accounting.json",
+   "finding": "0 accepted steps in 6 of 6 configurations: the collocation residual at the sampled seed is interpolation error, so dY(0) is O(1). 30-digit closure unchanged at 1.490e-11 .. 2.369e-11 vs the 1e-12 gate. The collocation system must be used as a per-column preconditioner of the 13x13 shooting Jacobian, not as a full-state step."
+  },
+  {
+   "order": 2,
+   "formulation": "collocation-preconditioned hybrid",
+   "hypothesis_id": "H-2026-1208-M03-HYBRID-COLLOC-PRECOND",
+   "status": "inconclusive",
+   "statement": "Columns of the shooting Jacobian can be replaced by the collocation implicit-function operator.",
+   "evidence": "M-01_erdos_straus/evidence/20261209T_union_all_and_spectral.json",
+   "finding": "column check fails everywhere: max relative error 1.192 to 1.846 against exact-shooting FD derivatives, because the collocation system is not balanced at the seed (its residual IS the interpolation error). 0 accepted steps in 6 configurations; no IC, no certificate. \u2014 RETIRED."
+  },
+  {
+   "order": 3,
+   "formulation": "anchor-free Fourier spectral periodic BVP",
+   "hypothesis_id": "H-2026-1208-M03-SPECTRAL-PERIODIC",
+   "status": "inconclusive",
+   "statement": "A seed-anchor-free Fourier spectral periodic BVP is well conditioned and solvable at N = 32, 64.",
+   "evidence": "M-01_erdos_straus/evidence/20261209T_union_all_and_spectral.json",
+   "finding": "FD gate passes (2.4e-10..6.4e-10) but cond 7.3e16..6.7e17, T pins to 0.5*T_seed, residual 1.2e-2..2.4e-2, dE 3.5e-2..4.8e-2 \u2014 the low condition number of the anchored system was a gauge-projection effect"
+  },
+  {
+   "order": 4,
+   "formulation": "weighted global L2 gauge sweep",
+   "hypothesis_id": "H-2026-1208-M03-GAUGE-SWEEP",
+   "status": "inconclusive",
+   "statement": "Weighting the six global L2-integral symmetry gauges rescues the Fourier periodic formulation.",
+   "evidence": "M-01_erdos_straus/evidence/20261209T_wave7_prime43_and_gauge.json",
+   "finding": "no weight rescues the formulation: cond stays 4.1e16 .. 1.0e18 and the residual never beats 8.95e-04. Lower gauge weight is consistently better (w=1e-2 wins in 5 of 6 seed/N pairs) and w=1e4 degrades it by 2-3 orders of magnitude. T drifts to 6.24-9.50, so the period is not pinned to the seed either."
+  },
+  {
+   "order": 5,
+   "formulation": "averaged Maupertuis action",
+   "hypothesis_id": "H-2026-1208-M03-VARIATIONAL-ACTION",
+   "status": "inconclusive",
+   "statement": "The averaged Maupertuis action 2 sqrt(Kbar (E - Ubar)) on Fourier loops with quotient symmetries yields the figure-eight period.",
+   "evidence": "M-01_erdos_straus/evidence/20261209T_batch18_key_pilot_action.json",
+   "finding": "the analytic gradient passes the 1e-7 gate in only 1 of 6 configurations (N=32, m3=0.95: 1.442e-08); the remaining discrepancy is dominated by the hand-derived angular-momentum penalty term, the one piece not yet audited piecewise. The single configuration that optimised returned T = 2363.57 against a seed period of 6.24593 with |grad| = 785, so the AVERAGED Maupertuis form is not faithful here \u2014 the exact form 2 int sqrt((E-U)K) ds is the correct next experiment."
+  },
+  {
+   "order": 6,
+   "formulation": "exact Maupertuis action 2*int sqrt((E-U)K) ds",
+   "hypothesis_id": "H-2026-1208-M03-VARIATIONAL-EXACT",
+   "status": "inconclusive",
+   "statement": "Minimising 2 int sqrt((E-U)K) ds with E supplied from the seed returns the figure-eight orbit.",
+   "evidence": "M-01_erdos_straus/evidence/20261209T_wave10_and_exact_action.json",
+   "finding": "with the energy E taken from the seed and no period constraint the exact functional 2 int sqrt((E-U)K) ds is unbounded below: driving K to zero leaves E - U > 0 and sends J to 0, which is exactly what the optimiser did (J 16.79 -> 0.176 and T_recovered 0.00126 against a seed period of 6.32816). Two configurations ran into the W <= 0 guard instead. Maupertuis needs the energy to be the energy OF THE LOOP (E = mean K + mean U), i.e. a self-consistency equation, or a fixed period; supplying E from outside is what makes the static collapse optimal."
+  },
+  {
+   "order": 7,
+   "formulation": "geometric-mean Maupertuis, gradient descent",
+   "hypothesis_id": "H-2026-1210-M03-VARIATIONAL-ACTION",
+   "status": "inconclusive",
+   "statement": "The geometric-mean Maupertuis functional with the energy fixed at E_seed locates unequal-mass periodic orbits by minimisation.",
+   "evidence": "M-03_three_body_orbits/evidence/20261210T_variational_action_bvp.json",
+   "finding": "gradient gate passed on 6/6 after two real defects were fixed (J_total/2 vs J_main/2 scaling; P vs P^T on the constant mode), but every run collapses (T_recovered 1.5e-5 .. 30.7 against a seed period of ~6.3; shooting closure 1.5 .. 1.95e2), 0 IC files, 0 orbits. Two structural reasons recorded: with E fixed the functional is unbounded below along q -> lambda q (J -> 0 as lambda -> 0+), and orbits are stationary points of the action rather than minima, so descent cannot reach them - the correct use is Newton root-finding on grad J = 0."
+  },
+  {
+   "order": 8,
+   "formulation": "geometric-mean Maupertuis, constrained Newton root",
+   "hypothesis_id": "H-2026-1210-M03-NEWTON-ROOT",
+   "status": "inconclusive",
+   "statement": "The unequal-mass fig8 orbit is recovered as a scale-normalised stationary point of the geometric-mean Maupertuis action by Newton root-finding.",
+   "evidence": "M-03_three_body_orbits/evidence/20261210T_newton_stationary_root.json",
+   "finding": "the system is full rank and well conditioned at the seed (rank 387/387 and 771/771, cond 1.4e4 .. 9.1e4) and Newton reaches residual 1.2e-12 .. 8.9e-12, so genuine stationary points ARE found - but their exact shooting closure is 0.30 .. 1.78 and does NOT fall when N grows from 32 to 64 (0.300 -> 0.300, 0.350 -> 0.343). Not truncation: the fixed-E geometric-mean stationary points are different loops from the orbit. 0 IC files, 0 certificates, locked verifier never called."
+  }
+ ],
+ "supporting_verified_instrument": {
+  "hypothesis_id": "H-2026-1208-M03-VARIATIONAL-EXACT-GRADIENT",
+  "status": "verified",
+  "statement": "The analytic gradient of the exact Maupertuis functional agrees with finite differences coefficient by coefficient.",
+  "note": "a verified statement about the gradient instrument, not about any orbit"
+ },
+ "line_closure": {
+  "hypothesis_id": "H-2026-1210-M03-LINE-PARKED",
+  "status": "verified",
+  "note": "Any reopening must be direct 30-digit shooting or BVP Newton in symmetry-reduced coordinates, not a variational functional."
+ },
+ "claims_without_evidence": 0
+}

@@ -1,0 +1,45 @@
+{
+ "probe": "37\u00b7q composite harvest (q \u2208 {11,13,17,19,23,29,31}, d \u2264 999, M | 840\u00b7L3) folded into the exact L3 block",
+ "candidates_generated": 5578,
+ "verified_so_far": 4515,
+ "survived_so_far": 4515,
+ "exact_block_rows": [
+  {
+   "class": 1,
+   "uncovered_L3": 0.312618,
+   "exact_block_pct": 68.7382
+  },
+  {
+   "class": 121,
+   "uncovered_L3": 0.250082,
+   "exact_block_pct": 74.9918
+  },
+  {
+   "class": 169,
+   "uncovered_L3": 0.258905,
+   "exact_block_pct": 74.1095
+  },
+  {
+   "class": 289,
+   "uncovered_L3": 0.267311,
+   "exact_block_pct": 73.2689
+  },
+  {
+   "class": 361,
+   "uncovered_L3": 0.287388,
+   "exact_block_pct": 71.2612
+  },
+  {
+   "class": 529,
+   "uncovered_L3": 0.234696,
+   "exact_block_pct": 76.5304
+  }
+ ],
+ "exact_block_mean_pct": 73.15,
+ "verified_sources": {
+  "candidate_glob_families": "356/356 SURVIVED",
+  "composite_pairs": 164,
+  "pair37_running": 4515
+ },
+ "pending": "exact_L3_plus_prime_crt_pct needs the m = p (p \u2265 41 prime) single families verified; that run is in flight and the figure is not reported until it lands"
+}

@@ -1,0 +1,49 @@
+{
+ "probe": "reconciliation of the M-01 coverage metric after adding composite families",
+ "exact_crt_union_before_composites_pct": 89.262,
+ "exact_crt_union_after_composites_pct": 89.704,
+ "gain_points": 0.442,
+ "per_class": [
+  {
+   "class": 1,
+   "file_product_cov": 88.63,
+   "recorded_cov": 90.01,
+   "gap": 1.38
+  },
+  {
+   "class": 121,
+   "file_product_cov": 89.04,
+   "recorded_cov": 93.2,
+   "gap": 4.16
+  },
+  {
+   "class": 169,
+   "file_product_cov": 90.0,
+   "recorded_cov": 93.17,
+   "gap": 3.17
+  },
+  {
+   "class": 289,
+   "file_product_cov": 88.61,
+   "recorded_cov": 93.93,
+   "gap": 5.32
+  },
+  {
+   "class": 361,
+   "file_product_cov": 89.12,
+   "recorded_cov": 91.13,
+   "gap": 2.01
+  },
+  {
+   "class": 529,
+   "file_product_cov": 90.17,
+   "recorded_cov": 93.31,
+   "gap": 3.14
+  }
+ ],
+ "composite_families": 106,
+ "composite_verified": "106/106 SURVIVED (SymPy 1.14.0)",
+ "withdrawn_headline_pct": 92.46,
+ "why": "for every prime p >= 11 (all coprime to 840 and to each other) CRT makes the per-prime covered fractions independent, so the union is EXACTLY 1 - prod(1 - k_p/p). Recomputing that from the 66 primes on disk gives 89.262%, not the 92.46% the incremental chain had accumulated. The gap traces to the m <= 19 base: the early union-sieve number (51.99%) came from a different measurement (coverage over sampled k) than the CRT product (45.3% for the same four primes), and every later step multiplied on top of it.",
+ "consequence": "M-01 now reports the exact CRT union only: 89.26% -> 89.70% with the 106 composite families (+0.44 points). The 92.46% figure is withdrawn until the whole chain is re-derived with one definition."
+}

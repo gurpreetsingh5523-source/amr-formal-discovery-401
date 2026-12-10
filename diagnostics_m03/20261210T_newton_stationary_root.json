@@ -1,0 +1,225 @@
+{
+ "probe": "H-M03-NEWTON-ROOT (cycle 75): constrained stationary system, scale-normalised, no minimisation",
+ "system": {
+  "unknowns": "12N Fourier coefficients (A,B) + 3 Lagrange multipliers",
+  "residual": "F = [ grad J + sum_k lam_k grad c_k (12N) ; c1, c2, c3 ]",
+  "constraints": {
+   "c1": "mean(K) - mean(K_seed)  (scale normalisation, removes the collapse direction)",
+   "c2": "mean(Lz)  (zero net angular momentum)",
+   "c3": "B_1 of body 0, x component, minus its seed value (phase anchor)"
+  },
+  "gauges_by_construction": "the constant mode is projected to the centre-of-mass frame inside pointwise(), so the two COM directions are not unknowns",
+  "solver": "scipy.optimize.root, method='hybr', finite-difference Jacobian; L-BFGS-B and gradient descent were NOT used",
+  "tolerance": 1e-10
+ },
+ "rank_and_null_diagnosis": [
+  {
+   "seed": "ic_fig8_hi_2_m11.json",
+   "N": 32,
+   "residual_norm_at_seed": 62.09623260409173,
+   "jacobian_sigma_max": 4505.615322707938,
+   "jacobian_sigma_min": 0.19137445404754297,
+   "jacobian_cond": 23543.45226029286,
+   "numerical_rank": 387,
+   "size": 387,
+   "null_directions": 0
+  },
+  {
+   "seed": "ic_fig8_hi_2_m11.json",
+   "N": 64,
+   "residual_norm_at_seed": 82.33575187431398,
+   "jacobian_sigma_max": 17829.32912401945,
+   "jacobian_sigma_min": 0.19693903585086556,
+   "jacobian_cond": 90532.22509691233,
+   "numerical_rank": 771,
+   "size": 771,
+   "null_directions": 0
+  },
+  {
+   "seed": "ic_fig8_hi_2_m105.json",
+   "N": 32,
+   "residual_norm_at_seed": 25.204787302086753,
+   "jacobian_sigma_max": 3740.3033006369765,
+   "jacobian_sigma_min": 0.26962836799355283,
+   "jacobian_cond": 13872.068909034128,
+   "numerical_rank": 387,
+   "size": 387,
+   "null_directions": 0
+  },
+  {
+   "seed": "ic_fig8_hi_2_m105.json",
+   "N": 64,
+   "residual_norm_at_seed": 25.465802205350464,
+   "jacobian_sigma_max": 14939.634788975018,
+   "jacobian_sigma_min": 0.26969540134553815,
+   "jacobian_cond": 55394.47359665623,
+   "numerical_rank": 771,
+   "size": 771,
+   "null_directions": 0
+  },
+  {
+   "seed": "ic_fig8_lo_2_m095.json",
+   "N": 32,
+   "residual_norm_at_seed": 38.96889693045423,
+   "jacobian_sigma_max": 3758.9465341435225,
+   "jacobian_sigma_min": 0.17955017803397216,
+   "jacobian_cond": 20935.35397905483,
+   "numerical_rank": 387,
+   "size": 387,
+   "null_directions": 0
+  },
+  {
+   "seed": "ic_fig8_lo_2_m095.json",
+   "N": 64,
+   "residual_norm_at_seed": 43.25603123202548,
+   "jacobian_sigma_max": 14988.363189298292,
+   "jacobian_sigma_min": 0.16725500229572063,
+   "jacobian_cond": 89613.84104253953,
+   "numerical_rank": 771,
+   "size": 771,
+   "null_directions": 0
+  }
+ ],
+ "results": [
+  {
+   "seed": "ic_fig8_hi_2_m11.json",
+   "N": 32,
+   "m3": 1.1,
+   "residual": 8.901395206415809e-12,
+   "closure": 0.5074439788607064,
+   "T_rec": 6.185515184475252,
+   "T_seed": 6.328160906929688,
+   "cond": 3013663991334.557,
+   "sigma_min": 1.1748291098362548e-09,
+   "nfev": 3165,
+   "success": true,
+   "root_distance": 0.6984911064800488,
+   "period_sane": true,
+   "verdict": "INCONCLUSIVE",
+   "ic_written": false,
+   "reason": "the root did not satisfy the gate set (residual, closure, period sanity, scale normalisation); no IC written, nothing promoted"
+  },
+  {
+   "seed": "ic_fig8_hi_2_m11.json",
+   "N": 64,
+   "m3": 1.1,
+   "residual": 1.2041267713799302,
+   "closure": 1.777919260277785,
+   "T_rec": 6.151588685420021,
+   "T_seed": 6.328160906929688,
+   "cond": 439418.2103102466,
+   "sigma_min": 0.029703039489568362,
+   "nfev": 4655,
+   "success": false,
+   "root_distance": 1.1093266681139704,
+   "period_sane": true,
+   "verdict": "INCONCLUSIVE",
+   "ic_written": false,
+   "reason": "the root did not satisfy the gate set (residual, closure, period sanity, scale normalisation); no IC written, nothing promoted"
+  },
+  {
+   "seed": "ic_fig8_hi_2_m105.json",
+   "N": 32,
+   "m3": 1.05,
+   "residual": 7.758935562353849e-12,
+   "closure": 0.29956202721642045,
+   "T_rec": 6.3143034835880245,
+   "T_seed": 6.330031205129311,
+   "cond": 5731686866896.409,
+   "sigma_min": 5.840818583164699e-10,
+   "nfev": 1979,
+   "success": true,
+   "root_distance": 0.27431512294173704,
+   "period_sane": true,
+   "verdict": "INCONCLUSIVE",
+   "ic_written": false,
+   "reason": "the root did not satisfy the gate set (residual, closure, period sanity, scale normalisation); no IC written, nothing promoted"
+  },
+  {
+   "seed": "ic_fig8_hi_2_m105.json",
+   "N": 64,
+   "m3": 1.05,
+   "residual": 4.327740869094046e-05,
+   "closure": 0.3005267329304424,
+   "T_rec": 6.3151867832460225,
+   "T_seed": 6.330031205129311,
+   "cond": 27461717367.359104,
+   "sigma_min": 4.872231873659298e-07,
+   "nfev": 4673,
+   "success": false,
+   "root_distance": 0.2758122067848532,
+   "period_sane": true,
+   "verdict": "INCONCLUSIVE",
+   "ic_written": false,
+   "reason": "the root did not satisfy the gate set (residual, closure, period sanity, scale normalisation); no IC written, nothing promoted"
+  },
+  {
+   "seed": "ic_fig8_lo_2_m095.json",
+   "N": 32,
+   "m3": 0.95,
+   "residual": 5.2954803671733525e-12,
+   "closure": 0.34959706110491373,
+   "T_rec": 6.251664687841766,
+   "T_seed": 6.2459326753043625,
+   "cond": 3143850459010.449,
+   "sigma_min": 1.0328224918599693e-09,
+   "nfev": 2770,
+   "success": true,
+   "root_distance": 0.3009834917948085,
+   "period_sane": true,
+   "verdict": "INCONCLUSIVE",
+   "ic_written": false,
+   "reason": "the root did not satisfy the gate set (residual, closure, period sanity, scale normalisation); no IC written, nothing promoted"
+  },
+  {
+   "seed": "ic_fig8_lo_2_m095.json",
+   "N": 64,
+   "m3": 0.95,
+   "residual": 1.179019543774409e-12,
+   "closure": 0.342849638672334,
+   "T_rec": 6.2714096134639234,
+   "T_seed": 6.2459326753043625,
+   "cond": 14948450478695.047,
+   "sigma_min": 8.665085678993076e-10,
+   "nfev": 3124,
+   "success": true,
+   "root_distance": 0.30989675490324964,
+   "period_sane": true,
+   "verdict": "INCONCLUSIVE",
+   "ic_written": false,
+   "reason": "the root did not satisfy the gate set (residual, closure, period sanity, scale normalisation); no IC written, nothing promoted"
+  }
+ ],
+ "truncation_test": {
+  "N32_closures": [
+   0.5074439788607064,
+   0.29956202721642045,
+   0.34959706110491373
+  ],
+  "N64_closures": [
+   1.777919260277785,
+   0.3005267329304424,
+   0.342849638672334
+  ],
+  "conclusion": "closure does not fall with N: 0.300 -> 0.300 (m3 = 1.05), 0.350 -> 0.343 (m3 = 0.95), 0.507 -> 1.778 (m3 = 1.10). A truncation artefact would shrink with N, so this is NOT truncation: the stationary points of the fixed-energy geometric-mean action under these three constraints are genuinely different loops from the fig8 orbits."
+ },
+ "gate_outcome": {
+  "residual_lt_1e-8": "passed at N=32 for all three seeds (5.3e-12 .. 8.9e-12) and at N=64 for two of three (1.2e-12, 4.3e-05)",
+  "closure_lt_1e-6": "FAILED everywhere (0.30 .. 1.78)",
+  "period_sane": "passed everywhere",
+  "scale_normalised": "passed",
+  "locked_verifier_called": false,
+  "ic_files_written": 0,
+  "certificates": 0,
+  "promotions": 0
+ },
+ "verdict": "INCONCLUSIVE",
+ "structural_lesson": "root-finding works (residual 1e-12, full rank, cond 1e3-1e13) but a stationary point of this functional is not an orbit: the fixed-E geometric-mean action with these constraints does not select the fig8 unequal-mass orbit. Together with cycle 74 (the same functional is unbounded below, and orbits are stationary rather than minimal), the fixed-E geometric-mean line is closed: eight formulations have now been measured and none certifies an unequal-mass orbit at 1e-12.",
+ "safety": {
+  "locks": 401,
+  "locked_files_touched": 0,
+  "locked_verifier_modified": false,
+  "paid_api": false
+ },
+ "claims_without_evidence": 0
+}

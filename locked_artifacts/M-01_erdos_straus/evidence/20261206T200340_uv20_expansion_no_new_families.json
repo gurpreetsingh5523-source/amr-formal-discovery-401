@@ -1,0 +1,6 @@
+{
+ "probe": "expand non-divisor harvest to u,v <= 20 (d <= 499, M_lift <= 2e7) for p in {11,13,17,19,23,29}",
+ "result": "0 new families — exactly the same 600, with the same 6 moduli m in {26,286,442,494,598,754}",
+ "why": "the new (u,v) pairs with 17 <= max(u,v) <= 20 force M_lift = lcm(840p, 4du, 16dv) above the 2e7 cap (e.g. p=13, u=17, v=2, d=19 gives M_lift = 226,823,520) and their m does not divide L anyway (L is squarefree)",
+ "consequence": "exact union coverage stays at 90.6416%; the 91.2% target was NOT reached"
+}

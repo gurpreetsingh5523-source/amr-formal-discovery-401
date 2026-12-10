@@ -1,0 +1,25 @@
+{
+ "hypothesis": "H1",
+ "when": "2026-12-05 20:14:39+0000",
+ "falsifier": "falsify_h1_even.py",
+ "falsifier_sha256": "419cdc19143ad9c2",
+ "candidate": "even_2k",
+ "m": 2,
+ "r": 0,
+ "engine": "sympy 1.14.0",
+ "family": {
+  "x": "k",
+  "y": "2*k",
+  "z": "2*k"
+ },
+ "symbolic_ok": true,
+ "k_min": 1,
+ "symbolic_residual": "0",
+ "k_checked": 200,
+ "verdict": "SURVIVED",
+ "measured": 200,
+ "threshold": 200,
+ "detail": "symbolic residual 0 and 200 consecutive k are positive integers with exact 4/n",
+ "exit": 0,
+ "stderr_tail": ""
+}

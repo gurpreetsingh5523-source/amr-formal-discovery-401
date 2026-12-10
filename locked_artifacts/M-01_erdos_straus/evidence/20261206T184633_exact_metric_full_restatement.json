@@ -1,0 +1,101 @@
+{
+ "probe": "full M-01 restatement under ONE exact metric + next three composite pairs",
+ "non_coprime_families_found": 0,
+ "non_coprime_check": "bounded search for m in {2,3,5,7} (u,v | M/4, d ≤ 999, every k ≤ 200) returns 0 families — 840 = 2^3·3·5·7 already absorbs those primes, so f_2357(c) = 0 and F_total = f_>=11 exactly",
+ "exact_union_single_primes_pct": 89.26,
+ "exact_union_with_composites_pct": 89.736,
+ "composite_pairs": [
+  [
+   11,
+   13
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   23,
+   29
+  ],
+  [
+   31,
+   37
+  ],
+  [
+   41,
+   43
+  ],
+  [
+   47,
+   53
+  ]
+ ],
+ "new_families": {
+  "31x37": 12,
+  "41x43": 22,
+  "47x53": 24
+ },
+ "new_verified": "58/58 SURVIVED",
+ "per_class_with_composites": {
+  "1": 89.042,
+  "121": 89.392,
+  "169": 90.641,
+  "289": 89.463,
+  "361": 89.336,
+  "529": 90.546
+ },
+ "restated_progression_class1": [
+  {
+   "prime_limit": 13,
+   "exact_union_class_1_pct": 30.77
+  },
+  {
+   "prime_limit": 19,
+   "exact_union_class_1_pct": 45.34
+  },
+  {
+   "prime_limit": 29,
+   "exact_union_class_1_pct": 53.13
+  },
+  {
+   "prime_limit": 43,
+   "exact_union_class_1_pct": 65.62
+  },
+  {
+   "prime_limit": 53,
+   "exact_union_class_1_pct": 70.33
+  },
+  {
+   "prime_limit": 89,
+   "exact_union_class_1_pct": 78.29
+  },
+  {
+   "prime_limit": 113,
+   "exact_union_class_1_pct": 81.58
+  },
+  {
+   "prime_limit": 151,
+   "exact_union_class_1_pct": 83.72
+  },
+  {
+   "prime_limit": 199,
+   "exact_union_class_1_pct": 85.89
+  },
+  {
+   "prime_limit": 233,
+   "exact_union_class_1_pct": 86.63
+  },
+  {
+   "prime_limit": 277,
+   "exact_union_class_1_pct": 87.72
+  },
+  {
+   "prime_limit": 313,
+   "exact_union_class_1_pct": 88.21
+  },
+  {
+   "prime_limit": 349,
+   "exact_union_class_1_pct": 88.63
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "probe": "composite two-prime sieve (M = 840*p_a*p_b, cross-divisors, uncovered-cell targets)",
+ "pairs": [
+  [
+   11,
+   13
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   23,
+   29
+  ]
+ ],
+ "families_found": 106,
+ "verifier_survived": 106,
+ "report": {
+  "11,13": {
+   "dv_pairs": 140,
+   "tests": 83160,
+   "families": 36,
+   "cells": 16
+  },
+  "17,19": {
+   "dv_pairs": 88,
+   "tests": 134640,
+   "families": 32,
+   "cells": 14
+  },
+  "23,29": {
+   "dv_pairs": 60,
+   "tests": 205380,
+   "families": 38,
+   "cells": 19
+  }
+ },
+ "per_class": [
+  {
+   "class": 1,
+   "uncovered_pct": 10.982,
+   "coverage_pct": 89.018,
+   "pairs": {
+    "11x13": {
+     "base": 0.692308,
+     "delta_cells": 1,
+     "new": 0.685315
+    },
+    "17x19": {
+     "base": 0.789474,
+     "delta_cells": 4,
+     "new": 0.77709
+    },
+    "23x29": {
+     "base": 0.857571,
+     "delta_cells": 5,
+     "new": 0.850075
+    }
+   }
+  },
+  {
+   "class": 121,
+   "uncovered_pct": 10.643,
+   "coverage_pct": 89.357,
+   "pairs": {
+    "11x13": {
+     "base": 0.692308,
+     "delta_cells": 2,
+     "new": 0.678322
+    },
+    "17x19": {
+     "base": 0.789474,
+     "delta_cells": 1,
+     "new": 0.786378
+    },
+    "23x29": {
+     "base": 0.824588,
+     "delta_cells": 3,
+     "new": 0.82009
+    }
+   }
+  },
+  {
+   "class": 169,
+   "uncovered_pct": 9.386,
+   "coverage_pct": 90.614,
+   "pairs": {
+    "11x13": {
+     "base": 0.692308,
+     "delta_cells": 5,
+     "new": 0.657343
+    },
+    "17x19": {
+     "base": 0.789474,
+     "delta_cells": 2,
+     "new": 0.783282
+    },
+    "23x29": {
+     "base": 0.850075,
+     "delta_cells": 2,
+     "new": 0.847076
+    }
+   }
+  },
+  {
+   "class": 289,
+   "uncovered_pct": 10.579,
+   "coverage_pct": 89.421,
+   "pairs": {
+    "11x13": {
+     "base": 0.692308,
+     "delta_cells": 6,
+     "new": 0.65035
+    },
+    "17x19": {
+     "base": 0.789474,
+     "delta_cells": 2,
+     "new": 0.783282
+    },
+    "23x29": {
+     "base": 0.923538,
+     "delta_cells": 2,
+     "new": 0.92054
+    }
+   }
+  },
+  {
+   "class": 361,
+   "uncovered_pct": 10.698,
+   "coverage_pct": 89.302,
+   "pairs": {
+    "11x13": {
+     "base": 0.692308,
+     "delta_cells": 0,
+     "new": 0.692308
+    },
+    "17x19": {
+     "base": 0.789474,
+     "delta_cells": 3,
+     "new": 0.780186
+    },
+    "23x29": {
+     "base": 0.857571,
+     "delta_cells": 3,
+     "new": 0.853073
+    }
+   }
+  },
+  {
+   "class": 529,
+   "uncovered_pct": 9.49,
+   "coverage_pct": 90.51,
+   "pairs": {
+    "11x13": {
+     "base": 0.692308,
+     "delta_cells": 2,
+     "new": 0.678322
+    },
+    "17x19": {
+     "base": 0.789474,
+     "delta_cells": 2,
+     "new": 0.783282
+    },
+    "23x29": {
+     "base": 0.818591,
+     "delta_cells": 4,
+     "new": 0.812594
+    }
+   }
+  }
+ ],
+ "mean_before_pct": 92.46,
+ "mean_after_pct": 89.704,
+ "accounting": "CRT exact: one composite family covers exactly one cell (r0 mod p_a, r0 mod p_b); pair factor becomes (1-ka/pa)(1-kb/pb) - delta/(pa*pb), delta = distinct cells actually covered — no double counting",
+ "note": "the supplied snippet had a mis-indented `continue` (SyntaxError) and integer-floor identities; this version uses the exact divisibility criterion for every k and verifier.py decides"
+}

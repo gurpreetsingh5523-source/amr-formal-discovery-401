@@ -1,0 +1,8 @@
+{
+ "probe": "complete verification of every single-prime family with modulus exactly 840\u00b7p, p prime, 41 \u2264 p < 500",
+ "verified": 2732,
+ "survived": 2732,
+ "failures": [],
+ "residue_coverage_gain_over_minimal_cover": {},
+ "conclusion": "the minimal cover already captured every covered residue mod p, so metric_2 is unchanged by the full set"
+}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this release, please cite it as below."
+title: "Evidence-Locked Autonomous Mathematical Discovery: Formal Lean 4 Certification and Dual-Scope Coverage Bounds for the Erdos-Straus Conjecture"
+type: software
+license: [Apache-2.0, CC-BY-4.0]
+repository-code: "https://github.com/gurpreetsingh5523-source/amr-formal-discovery-401"
+authors:
+  - name: "AMR (Autonomous Mathematical Research) project"
+    affiliation: "NamToonStudio"
+version: "1.0.0"
+date-released: "2026-12-10"
+abstract: >-
+  A provenance-locked mathematical research release: 401 SHA-256 locked artifacts, 355 standalone Lean 4.36.0
+  kernel-checked Erdos-Straus polynomial family certificates with zero errors, zero sorry and zero axioms,
+  a dual-scope coverage ledger for the Erdos-Straus conjecture (in-grid exact versus all-store 95% Wilson
+  confidence intervals), DRAT-verified Schur numbers, and eleven equal-mass three-body periodic orbits
+  certified at 30-digit working precision. Every number in the release is reachable from a verified receipt.
+keywords:
+  - formal verification
+  - Lean 4
+  - Erdos-Straus conjecture
+  - provenance
+  - reproducible research

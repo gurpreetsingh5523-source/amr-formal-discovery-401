@@ -1,0 +1,80 @@
+{
+ "probe": "exact union over the 31-extended block L2 = L\u00b731 = 1,910,099,906, with 1,025 newly verified p=31 families",
+ "L": 61616126,
+ "L2": 1910099906,
+ "rebuilt_check_uncovered_L": [
+  {
+   "class": 1,
+   "uncovered_L_rebuilt": 0.377048
+  },
+  {
+   "class": 121,
+   "uncovered_L_rebuilt": 0.314588
+  },
+  {
+   "class": 169,
+   "uncovered_L_rebuilt": 0.325016
+  },
+  {
+   "class": 289,
+   "uncovered_L_rebuilt": 0.347038
+  },
+  {
+   "class": 361,
+   "uncovered_L_rebuilt": 0.381559
+  },
+  {
+   "class": 529,
+   "uncovered_L_rebuilt": 0.303702
+  }
+ ],
+ "rows": [
+  {
+   "class": 1,
+   "uncovered_L2": 0.34056,
+   "k37": 4,
+   "coverage_pct": 89.9948,
+   "n31_marks": 166
+  },
+  {
+   "class": 121,
+   "uncovered_L2": 0.272823,
+   "k37": 4,
+   "coverage_pct": 92.394,
+   "n31_marks": 167
+  },
+  {
+   "class": 169,
+   "uncovered_L2": 0.282834,
+   "k37": 4,
+   "coverage_pct": 92.8224,
+   "n31_marks": 162
+  },
+  {
+   "class": 289,
+   "uncovered_L2": 0.292302,
+   "k37": 4,
+   "coverage_pct": 92.9467,
+   "n31_marks": 163
+  },
+  {
+   "class": 361,
+   "uncovered_L2": 0.322585,
+   "k37": 5,
+   "coverage_pct": 91.2268,
+   "n31_marks": 197
+  },
+  {
+   "class": 529,
+   "uncovered_L2": 0.256379,
+   "k37": 4,
+   "coverage_pct": 93.8411,
+   "n31_marks": 193
+  }
+ ],
+ "mean_pct": 92.2043,
+ "new_families_verified": 1025,
+ "new_families_all_survived": true,
+ "method": "for each class, paint the base (families with 31\u2224m) into a 61.6M bool array, then for each of the 31 residues j mod 31 paint that j's p=31 families and count the uncovered cells; sum over the 31 layers and divide by L2. Remaining primes handled as before: 37 alone (k37/37), pairs (41,43),(47,53), singles \u2265 59.",
+ "self_check": "rebuilding the L-block uncovered fractions reproduces the reference values exactly (0.377048 / 0.314588 / 0.325016 / 0.347038 / 0.381559 / 0.303702)"
+}

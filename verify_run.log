@@ -1,0 +1,21 @@
+AMR release verification
+repository root : ~/INVESTIGATIONS/release/amr-formal-discovery-401
+lean binary     : /opt/homebrew/bin/lean
+
+[1/3] SHA-256 integrity of the locked manifest
+  artifacts in manifest : 401
+  PASS                  : 401
+  FAIL                  : 0
+
+[2/3] Lean kernel compile of every certificate
+  certificates compiled : 355
+  PASS                  : 355
+  FAIL                  : 0
+
+[3/3] Sorry / axiom audit
+  files scanned : 355
+  clean         : 355
+  flagged       : 0
+
+wall clock: 555 s
+RESULT: PASS - all locked hashes verified and every certificate compiled cleanly

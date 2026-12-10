@@ -1,0 +1,54 @@
+{
+ "probe": "M-01 harvest with exact 840*L divisibility (M | 840·L) instead of the 2e7 cap",
+ "search": {
+  "criterion": "(840*61616126) % M_lift == 0",
+  "d": "divisors of 210·p (d ≤ 999, d ≡ 3 mod 4)",
+  "u,v": "1..30, gcd=1, prime factors in {2,3,5,7,11,13,17,19,23,29}"
+ },
+ "new_families": 1717,
+ "new_verified": "1717/1717 SURVIVED (SymPy 1.14.0, in-process, every k ≤ 200)",
+ "total_composite_families": 2317,
+ "new_moduli": "22, 34, 38, 46, 58, 374, 418, 506, 638, 646, 782, 874, 986, 1102, 1334, 4862, 5434, 6578, 8294, 10846 (all divide L)",
+ "L": 61616126,
+ "per_class": [
+  {
+   "class": 1,
+   "uncovered_L": 0.400799,
+   "coverage_pct": 90.2982,
+   "marks": 319
+  },
+  {
+   "class": 121,
+   "uncovered_L": 0.360679,
+   "coverage_pct": 91.2537,
+   "marks": 315
+  },
+  {
+   "class": 169,
+   "uncovered_L": 0.34698,
+   "coverage_pct": 92.5543,
+   "marks": 295
+  },
+  {
+   "class": 289,
+   "uncovered_L": 0.393256,
+   "coverage_pct": 91.163,
+   "marks": 300
+  },
+  {
+   "class": 361,
+   "uncovered_L": 0.425403,
+   "coverage_pct": 90.1542,
+   "marks": 316
+  },
+  {
+   "class": 529,
+   "uncovered_L": 0.332748,
+   "coverage_pct": 92.7137,
+   "marks": 293
+  }
+ ],
+ "mean_pct": 91.3562,
+ "previous_pct": 90.6416,
+ "crossed_912": true
+}

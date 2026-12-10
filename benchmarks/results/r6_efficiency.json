@@ -1,0 +1,38 @@
+{
+ "probe": "R6 research efficiency, old vs repaired scorer, identical candidate stream",
+ "enumeration_seconds": 2.6,
+ "arms": [
+  {
+   "arm": "t0",
+   "candidates": 681,
+   "duplicate_candidates": 0,
+   "unique_keys": 681,
+   "scored": 20,
+   "positive_marginal": 7,
+   "positive_cells": 277227409863,
+   "cpu_seconds": 16.1,
+   "cells_per_cpu_second": 17243816772.7,
+   "verified_discoveries": 7,
+   "distinct_moduli_hit": 7
+  },
+  {
+   "arm": "coverage_key",
+   "candidates": 681,
+   "duplicate_candidates": 140,
+   "unique_keys": 541,
+   "scored": 20,
+   "positive_marginal": 9,
+   "positive_cells": 312971409861,
+   "cpu_seconds": 20.5,
+   "cells_per_cpu_second": 15246630963.3,
+   "verified_discoveries": 9,
+   "distinct_moduli_hit": 9
+  }
+ ],
+ "comparison": {
+  "duplicate_removed": 140,
+  "note": "the repaired arm ignores the same candidate only once per (class, m') key",
+  "gain_delta_cells": 35743999998,
+  "verdict": "repaired scorer counts fewer unique keys and never double credits a modulus"
+ }
+}

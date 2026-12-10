@@ -1,0 +1,53 @@
+{
+ "probe": "exact union over the L3 block 840\u00b7L\u00b731\u00b737 = 7,071,569,652,222 residues (1,147 CRT layers \u00d7 61,616,126 cells)",
+ "families_in_store": 6547,
+ "new_p37_class1_families_verified": 367,
+ "new_p37_all_survived": true,
+ "exact_block_rows": [
+  {
+   "class": 1,
+   "uncovered_exact_block": 0.312618,
+   "exact_block_coverage_pct": 68.7382
+  },
+  {
+   "class": 121,
+   "uncovered_exact_block": 0.25043,
+   "exact_block_coverage_pct": 74.957
+  },
+  {
+   "class": 169,
+   "uncovered_exact_block": 0.259619,
+   "exact_block_coverage_pct": 74.0381
+  },
+  {
+   "class": 289,
+   "uncovered_exact_block": 0.268315,
+   "exact_block_coverage_pct": 73.1685
+  },
+  {
+   "class": 361,
+   "uncovered_exact_block": 0.287391,
+   "exact_block_coverage_pct": 71.2609
+  },
+  {
+   "class": 529,
+   "uncovered_exact_block": 0.235341,
+   "exact_block_coverage_pct": 76.4659
+  }
+ ],
+ "exact_block_mean_pct": 73.1048,
+ "progression_class_1": {
+  "L2 (31 exact)": 0.34056,
+  "L3 (31+37 exact)": 0.312618
+ },
+ "RETRACTED": {
+  "values": [
+   92.1651,
+   92.2043,
+   95.1277
+  ],
+  "reason": "those means multiplied the block residual by up to ~30 'independent prime' factors (1 - k_p/p) whose moduli were taken from the family list without checking primality (e.g. 143 = 11\u00b713 applied as a 'prime' factor of 0.713), and by pair-cell corrections; the product is not an exact coverage figure.",
+  "replacement": "exact block coverage: mean 73.1048% (range 68.7382\u201376.4659%)"
+ },
+ "method": "1,147 CRT layers (31 residues mod 31 \u00d7 37 residues mod 37); base = families whose modulus is coprime to 31\u00b737, each layer adds that layer's 31- and 37-families; uncovered counted exactly per layer"
+}

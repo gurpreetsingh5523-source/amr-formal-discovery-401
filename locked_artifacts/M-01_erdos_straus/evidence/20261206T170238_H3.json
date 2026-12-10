@@ -1,0 +1,59 @@
+{
+ "hypothesis": "H3",
+ "when": "2026-12-06 17:02:38+0000",
+ "falsifier": "candidates/union_sieve.py",
+ "falsifier_sha256": "d1bb7f59fb0aa029",
+ "id": "H3",
+ "verdict": "SURVIVED",
+ "measured": 83.95,
+ "metrics": {
+  "mean_union_coverage_pct": 83.95,
+  "baseline_10_primes_pct": 67.26,
+  "per_class": [
+   {
+    "class": 1,
+    "union_pct": 78.69
+   },
+   {
+    "class": 121,
+    "union_pct": 85.2
+   },
+   {
+    "class": 169,
+    "union_pct": 85.64
+   },
+   {
+    "class": 289,
+    "union_pct": 87.2
+   },
+   {
+    "class": 361,
+    "union_pct": 80.99
+   },
+   {
+    "class": 529,
+    "union_pct": 85.95
+   }
+  ],
+  "moduli": {
+   "19320": 23,
+   "24360": 29,
+   "26040": 31,
+   "31080": 37,
+   "34440": 41,
+   "36120": 43,
+   "39480": 47,
+   "44520": 53,
+   "49560": 59,
+   "51240": 61,
+   "56280": 67,
+   "59640": 71,
+   "61320": 73
+  },
+  "families_on_disk": 172,
+  "verified_by": "verifier.py (SymPy 1.14.0) — every candidate file returned SURVIVED"
+ },
+ "detail": "union coverage 83.95% of the six hard classes mod 840; m = 1 stays impossible by Mordell",
+ "exit": 0,
+ "stderr_tail": ""
+}
