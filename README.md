@@ -12,7 +12,7 @@ This repository is a provenance-locked research release. Every quantitative clai
 tree whose SHA-256 digest is pinned in `manifests/AMR_PHASE0_INVENTORY.json`, and every formal claim is a standalone
 Lean 4.36.0 proof that compiles with the core library only: no Mathlib, no `sorry`, no custom axioms.
 
-The release was produced by an autonomous research loop that was required to record negative and inconclusive
+Author: **Gurpreet Singh Dhillon** (NamToonStudio). The release was produced by an autonomous research loop that was required to record negative and inconclusive
 results with the same discipline as positive ones. It contains 401 locked artifacts (355 of them Lean certificates),
 a dual-scope coverage ledger for the Erdos-Straus conjecture, DRAT-verified Schur numbers, and eleven equal-mass
 three-body periodic orbits certified at 30-digit working precision.

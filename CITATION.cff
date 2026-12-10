@@ -5,7 +5,8 @@ type: software
 license: [Apache-2.0, CC-BY-4.0]
 repository-code: "https://github.com/gurpreetsingh5523-source/amr-formal-discovery-401"
 authors:
-  - name: "AMR (Autonomous Mathematical Research) project"
+  - family-names: "Dhillon"
+    given-names: "Gurpreet Singh"
     affiliation: "NamToonStudio"
 version: "1.0.0"
 date-released: "2026-12-10"
