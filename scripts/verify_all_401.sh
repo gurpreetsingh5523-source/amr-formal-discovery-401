@@ -48,17 +48,23 @@ echo
 
 echo "[2/3] Lean kernel compile of every certificate"
 CERT_DIR="$ROOT/lean/AMR_Certificates"
-TOTAL=0; PASSED=0
+TOTAL=0; PASSED=0; ES_COUNT=0; SCHUR_COUNT=0
 FAILED_LIST=""
 for f in "$CERT_DIR"/*.lean; do
   TOTAL=$((TOTAL + 1))
+  base="$(basename "$f")"
+  if [[ "$base" == M02_Schur* ]]; then
+    SCHUR_COUNT=$((SCHUR_COUNT + 1))
+  else
+    ES_COUNT=$((ES_COUNT + 1))
+  fi
   if "$LEAN_BIN" "$f" > /dev/null 2>&1; then
     PASSED=$((PASSED + 1))
   else
-    FAILED_LIST="$FAILED_LIST\n  FAILED $(basename "$f")"
+    FAILED_LIST="$FAILED_LIST\n  FAILED $base"
   fi
 done
-printf "  certificates compiled : %s\n" "$TOTAL"
+printf "  lean files compiled   : %s (%s Erdos-Straus family + %s Schur S(5)>=160 witness)\n" "$TOTAL" "$ES_COUNT" "$SCHUR_COUNT"
 printf "  PASS                  : %s\n" "$PASSED"
 printf "  FAIL                  : %s\n" "$((TOTAL - PASSED))"
 if [ -n "$FAILED_LIST" ]; then printf "%b\n" "$FAILED_LIST"; fi

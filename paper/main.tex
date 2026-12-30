@@ -1,9 +1,9 @@
 \documentclass[11pt]{article}
 
 % ---------------------------------------------------------------------------
-% AMR release 401 preprint. Figures are the verified numbers of
-% AMR_FINAL_EXECUTIVE_SUMMARY.md and the locked receipts shipped with the
-% release; no number in this manuscript is rounded up or inferred.
+% AMR release 401 preprint (v2). Every figure is read from the locked receipts
+% shipped with the release; no number in this manuscript is rounded up or
+% inferred.
 % ---------------------------------------------------------------------------
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -27,7 +27,7 @@
 Self-Correcting Hypothesis Loops, Formal Lean~4 Certification,\\
 and Dual-Scope Coverage Bounds for the Erd\H{o}s--Straus Conjecture}
 \author{Gurpreet Singh Dhillon \\ \small NamToonStudio}
-\date{December 2026}
+\date{December 2026 (v2)}
 \begin{document}
 \maketitle
 
@@ -36,17 +36,25 @@ and Dual-Scope Coverage Bounds for the Erd\H{o}s--Straus Conjecture}
 Autonomous mathematical research fails in a characteristic way: the pipeline forgets what it proved. Claims drift,
 negative results disappear, and a plausible number outlives the computation that produced it. We present an
 evidence-locked architecture in which every result is a receipt, every receipt carries a SHA-256 digest, and every
-formal claim is a standalone kernel proof. In a locked release of 401 artifacts, every one the output of deterministic local
-computation, 355 Erd\H{o}s--Straus polynomial-family certificates compile under Lean~4.36.0 with no errors, no
-\texttt{sorry} and no axioms. Coverage is reported in two strictly separated columns: exact counts valid only for
-in-grid moduli dividing $\Lfour=2{,}897{,}621{,}557{,}402$, and all-store 95\% Wilson intervals over
-$81{,}458$ families giving $450{,}754{,}009{,}470$ cells, $15.556\%$ of $\Lfour$, CI $[15.1817\%,15.9413\%]$,
-with 299 statistically confirmed and 53 absorbed families. Controlled benchmarks show the self-correction loop moving
-hypothesis acceptance from $0/100$ to $100/100$, and raising verified discovery from 7 to 9 positive families
-($277.23$B to $312.97$B cells) on an identical candidate stream. Cross-domain baselines reproduce $S(5)=160$ in the
-kernel and $S(4)=44$ by DRAT, and certify eleven three-body orbits at 30 digits. Eight variational formulations of
-the unequal-mass three-body continuation reach residual $\sim\!10^{-11}$ yet all fail shooting closure; we report
-that off-shell diagnostic rather than promote it.
+formal claim is a standalone kernel proof. In a locked release of 401 artifacts, every one the output of deterministic
+local computation, 355 standalone Lean~4.36.0 files compile with no errors, no \texttt{sorry} and no axioms:
+354 Erd\H{o}s--Straus polynomial-family certificates (349 multi-wave gain certificates plus 5 standalone early R6
+single-family certificates) and 1 Schur lower-bound witness certificate (\texttt{M02\_Schur\_max.lean}). Coverage is
+reported in two strictly separated columns on the six-class CRT grid of $6\Lfour = 17{,}385{,}729{,}344{,}412$ cells
+($\Lfour=2{,}897{,}621{,}557{,}402$ per class): \emph{Column~A} (exact in-grid union over base-store families whose
+modulus divides $\Lfour$) covers exactly $13{,}336{,}154{,}490{,}768$ cells ($76.7075\%$ of $6\Lfour$);
+\emph{Column~B} (all-store Monte Carlo against all $81{,}458$ store families, $N=200{,}000$ uniform samples per class)
+estimates a cumulative marginal gain of $450{,}754{,}009{,}470$ cells, i.e.\ $2.5927\%$ of the six-class grid
+$6\Lfour$ (stratified 95\% CI $[2.5643\%,\,2.6210\%]$, or $[445{,}826{,}193{,}780,\;455{,}681{,}825{,}159]$ cells;
+equivalently $15.5560\%$ of one class's $\Lfour$ with conservative union bound $[15.1817\%,\,15.9413\%]$), with
+299 statistically confirmed and 53 absorbed families out of 352 receipt-audited families. Controlled benchmarks show
+the self-correction loop moving hypothesis acceptance from $0/100$ to $100/100$, and raising verified distinct-modulus
+discovery from 7 to 9 positive families on an identical candidate stream. Cross-domain baselines verify $S(4)\le 44$
+by DRAT (matching $S(4)=44$), kernel-check a 5-colouring witness proving the lower bound $S(5)\ge 160$ (citing
+Heule~2018 for $S(5)\le 160$), and verify eleven equal-mass three-body periodic orbits numerically at 30-digit
+working precision to closure $\le 4.61\times 10^{-13}$. Eight variational formulations of the unequal-mass three-body
+continuation reach residual $\sim\!10^{-11}$ yet all fail shooting closure; we report that off-shell diagnostic rather
+than promote it.
 \end{abstract}
 
 \section{Introduction and explicit boundaries}
@@ -70,20 +78,26 @@ negative result. Our contribution is methodological and, we believe, transferabl
 (\S\ref{sec:r4});
 \item two controlled benchmarks that measure the loop itself rather than the mathematics
 (\S\ref{sec:bench});
-\item a dual-scope coverage ledger that keeps exact in-grid counting and statistical all-store estimation in
-separate columns and never multiplies one into the other (\S\ref{sec:m01});
-\item cross-domain baselines: a DRAT-verified Schur number, a kernel-checked reproduction of $S(5)=160$, and eleven
-three-body periodic orbits certified at 30-digit working precision (\S\ref{sec:baselines});
+\item a dual-scope coverage ledger that keeps exact in-grid counting (Column~A) and statistical all-store estimation
+(Column~B) in separate columns and never multiplies one into the other (\S\ref{sec:m01});
+\item cross-domain baselines: a DRAT-verified unsatisfiability proof for $S(4)\le 44$, a Lean kernel-checked
+5-colouring witness for the lower bound $S(5)\ge 160$ (with Heule~\cite{heule2018} cited for $S(5)\le 160$), and
+eleven equal-mass three-body periodic orbits verified numerically at 30-digit working precision to closure
+$\le 4.61\times 10^{-13}$ (\S\ref{sec:baselines});
 \item a documented negative boundary for the unequal-mass three-body continuation, where eight formulations agree
 in their failure and the Lagrange multipliers explain why (\S\ref{sec:negative}).
 \end{enumerate}
 
-\paragraph{Explicit boundaries.} Coverage percentages in this paper are coverage of a specific finite grid or
-statistical estimates over a specific finite store of $81{,}458$ families; they are not statements about the
-conjecture. The certified families are absent from our own store, which is not evidence that they are new to the
-literature: no literature review is part of this work. No unequal-mass three-body orbit is certified. One research
-question, \texttt{H-2026-1208-M01-NEW-PRIME}, is left open because the evidence does not settle it (Section
-\ref{sec:openitem}). Throughout, an empty search is reported as INCONCLUSIVE, never as refuted.
+\paragraph{Explicit boundaries.} Coverage percentages in this paper are coverage of a specific finite six-class grid
+($6\Lfour$) or statistical estimates over a specific finite store of $81{,}458$ families; they are not statements
+about the conjecture. The certified families are absent from our own store, which is not evidence that they are new to
+the literature: no literature review is part of this work. Legacy header comments inside the byte-locked \texttt{.lean}
+files (for example in \texttt{M01\_R6\_CoverGain.lean}) use ``novel'' strictly in that local sense (absent from our
+store); those files remain byte-identical to preserve their manifest SHA-256 digests. No unequal-mass three-body orbit
+is verified or certified, and the eleven equal-mass orbit checks are 30-digit numerical integrations rather than
+interval-arithmetic existence proofs. One research question, \texttt{H-2026-1208-M01-NEW-PRIME}, is left open because
+the evidence does not settle it (Section~\ref{sec:openitem}). Throughout, an empty search is reported as INCONCLUSIVE,
+never as refuted.
 
 \section{The R4 self-correcting provenance architecture}
 \label{sec:r4}
@@ -96,8 +110,10 @@ file rather than an edit.
 
 \paragraph{Locks.} A verifier that has passed is frozen: file permissions are dropped to read-only and
 $\{\text{path},\text{sha256},\text{bytes},\text{mode}\}$ is written into an inventory. The release discussed here
-contains 401 such entries with 401 distinct digests, of which 355 are Lean certificate files. Every locked artefact
-is copied byte-for-byte into the release tree, so the integrity claim is checkable by anyone with the tree in a few minutes.
+contains 401 such entries with 401 distinct digests, of which 355 are standalone Lean~4.36.0 files (354
+Erd\H{o}s--Straus polynomial-family certificates plus 1 Schur $S(5)\ge 160$ witness file). Every locked artefact is
+copied byte-for-byte into the release tree, so the integrity claim is checkable by anyone with the tree in a few
+minutes.
 
 \paragraph{The hypothesis registry.} Research claims live in a single append-only JSONL file with the fields
 \texttt{id}, \texttt{case}, \texttt{statement}, \texttt{assumptions}, \texttt{status} $\in\{$\texttt{open},
@@ -153,91 +169,171 @@ to be zero, which is exactly the distinction Section~\ref{sec:m01} formalises).
 
 \subsection{R6: key-first discovery}
 
-R6 holds the candidate stream fixed and changes only the key on which novelty is assessed. The identity-tuple arm
-filters on $(M,r_0,d,u,v)$, the coverage-key arm on the triple $(\text{class},m',t_0)$ that actually determines
-which cells a family covers.
+R6 holds the candidate stream fixed and changes only the key on which novelty is assessed. The baseline
+\texttt{t0} arm keeps every candidate tuple without phase-key collapsing (681 unique keys from 681 candidates), whereas
+the coverage-key arm deduplicates on the coverage key (541 unique keys, removing 140 duplicate candidates). Both arms
+score 20 survivors with the same in-grid marginal scorer (\texttt{benchmarks/results/r6\_efficiency.json}).
 
 \begin{table}[h]
 \centering
-\caption{R6 key-first discovery benchmark. Same enumeration, same budget of 110~s per arm, identical seed.}
+\caption{R6 key-first discovery benchmark (\texttt{r6\_efficiency.json}). Same 681-candidate stream, 20 survivors
+scored per arm. \emph{Scope label:} the ``Marginal-tool cells'' column is a relative Column~A in-grid per-candidate
+marginal sum used solely for equal-budget arm comparison; as recorded in the scorer-repair receipt, those summed
+marginal figures overcount overlapping families and are \emph{not} cumulative coverage claims.}
 \label{tab:r6}
+\small
 \begin{tabular}{lccccc}
 \toprule
-Arm & Candidates & Unique keys & Positive marginal & Verified & Cells \\
+Arm & Cand. & Unique keys & Pos.\ marg. & Verified moduli & Marginal-tool cells (rel.) \\
 \midrule
-Identity tuple & 681 & 541 & 7 & 7 & $277{,}227{,}409{,}863$ \\
+Baseline (\texttt{t0}) & 681 & 681 & 7 & 7 & $277{,}227{,}409{,}863$ \\
 Coverage key & 681 & 541 & 9 & 9 & $312{,}971{,}409{,}861$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The coverage-key arm removes 140 duplicate candidates that the identity filter cannot see and finds two additional
-positive families, a $12.9\%$ increase in cells at equal cost. The mechanism is structural: two families with
-different $(d,u,v)$ can share one coverage key, so an identity-keyed filter counts as novel a family whose cells are
-already covered.
+The coverage-key arm removes 140 duplicate candidates ($20.6\%$ of the stream) that the baseline key cannot see and
+reaches 9 verified distinct moduli versus 7 at equal scoring budget ($+12.9\%$ on the relative marginal-tool sum). The
+mechanism is structural: two families with different $(d,u,v)$ can share one coverage key, so a tuple-keyed filter
+counts as novel a family whose cells are already covered.
 
 \section{Formal Erd\H{o}s--Straus certificates and the dual-scope coverage ledger}
 \label{sec:m01}
 
 \subsection{Certificates}
 
-Each certificate is a standalone Lean~4 file that imports nothing, uses no Mathlib, and proves the polynomial identity
-for its family symbolically. The technique is a symbolic bridge: a generic lemma
+Each Erd\H{o}s--Straus certificate is a standalone Lean~4 file that imports nothing, uses no Mathlib, and proves the
+polynomial identity for its family symbolically. The technique is a symbolic bridge: a generic lemma
 \begin{equation}
 (n\,x\,y\,z\ \text{with}\ 4x=n+u+v,\; yu=nx,\; zv=nx)\ \Longrightarrow\ 4xyz=n(yz+xz+xy),
 \end{equation}
 proved once for symbolic $n,x,y,z,u,v$, instantiates to each family, so no large numerals ever enter the arithmetic.
-The audit strips comments and fails on any occurrence of \texttt{sorry} or \texttt{axiom}. All 355 certificates
-compile clean: 0 errors, 0 \texttt{sorry}, 0 axioms. The pinned toolchain is
-\texttt{leanprover/lean4:v4.36.0} \cite{demoura2021,mathlib2020}; the package has zero external dependencies.
+The audit strips comments and fails on any occurrence of \texttt{sorry} or \texttt{axiom}.
+
+The directory \texttt{lean/AMR\_Certificates/} contains \textbf{355} standalone Lean~4.36.0 files, all compiling with
+0 errors, 0 \texttt{sorry} and 0 axioms under the pinned toolchain \texttt{leanprover/lean4:v4.36.0}
+\cite{demoura2021,mathlib2020} with zero external dependencies. Counting by mathematical object, these 355 files
+partition cleanly as:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{354 Erd\H{o}s--Straus polynomial-family certificates} (354 distinct $(\text{class},m',t_0)$ keys;
+302 with $m'\mid\Lfour$ in-grid and 52 with primes outside $\Lfour$):
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item 349 multi-wave gain certificates (\texttt{M01\_R6\_Gain\_c*\_m*\_t*.lean});
+  \item 5 standalone single-family certificates produced during the early R6 discovery and cover-gain tests:
+  \texttt{M01\_R6\_Discovered.lean} ($n=9240k+121$), \texttt{M01\_R6\_CoverGain.lean} ($n=18480k+1009$),
+  \texttt{M01\_R6\_Novel.lean} ($n=32760k+169$), \texttt{M01\_R6\_Novel\_2.lean} ($n=31920k+361$), and
+  \texttt{M01\_R6\_Novel\_3.lean} ($n=18480k+121$). (As noted in Section~1, header comments calling these ``novel''
+  mean absent from our local store, not new to the literature.)
+  \end{itemize}
+\item \textbf{1 Schur witness certificate}: \texttt{M02\_Schur\_max.lean} (theorem \texttt{schur\_160}), proving the
+lower bound $S(5)\ge 160$ (\S\ref{sec:baselines}); it is not an Erd\H{o}s--Straus certificate.
+\end{itemize}
+In the Column~B all-store statistical audit (\texttt{benchmarks/results/full\_store\_ci\_audit\_v3.json}), 352 distinct
+$(\text{class},m',t_0)$ family keys extracted from the wave receipts are audited (the 349 gain files,
+\texttt{M01\_R6\_CoverGain.lean}, and 2 receipt-recorded keys not among the 4 early standalone files
+\texttt{M01\_R6\_Discovered.lean} and \texttt{M01\_R6\_Novel*}.lean).
 
 \subsection{The grid and the two columns}
 
-Fix $L=2^6\cdot 11\cdot 17\cdot 19\cdot 23\cdot 29 = 61{,}616{,}126$ and
-$\Lfour = L\cdot 31\cdot 37\cdot 41 = 2{,}897{,}621{,}557{,}402$, with $47{,}027$ CRT layers. A family
-$n=Mk+r_0$ with $M=840\,m'$ covers the cells $t\equiv t_0 \pmod{m'}$, so coverage is a function of
-$(\text{class},m',t_0)$.
+Fix $L=2\cdot 11\cdot 13\cdot 17\cdot 19\cdot 23\cdot 29 = 61{,}616{,}126$ and
+$\Lfour = L\cdot 31\cdot 37\cdot 41 = 2{,}897{,}621{,}557{,}402$, with $47{,}027 = 31\cdot 37\cdot 41$ CRT layers per
+residue class. Across the six open residue classes $c\in\{1,121,169,289,361,529\}\pmod{840}$, the full six-class CRT
+grid contains
+\begin{equation}
+6\Lfour = 17{,}385{,}729{,}344{,}412\ \text{cells.}
+\end{equation}
+A family $n=Mk+r_0$ with $M=840\,m'$ and $r_0=840\,t_0+c$ covers the cells $t\equiv t_0 \pmod{m'}$ in class $c$, so
+coverage is a function of $(\text{class},m',t_0)$.
 
-\paragraph{Column A, in-grid exact.} For families whose modulus divides $\Lfour$, the layer machinery counts cells
-exactly. This is what makes a number exact, and simultaneously limits its scope: it says nothing about families whose
-modulus carries a prime outside the grid. An early version of this work quoted such counts as global, and a scope
-amendment was added rather than retracting them.
-
-\paragraph{Column B, all-store estimate.} Against the full store of $81{,}458$ families (including moduli with primes
-up to 349) we measure marginal coverage by deterministic Monte Carlo: $N=200{,}000$ uniform samples per class, seed
-\texttt{20261210}, with Wilson score intervals \cite{wilson1927}. Families whose interval includes zero are
-\emph{absorbed}: their full-store marginal is recorded as exactly $0$, not as a small positive number.
+\paragraph{Column A, in-grid exact.} For all families in the rebuilt $81{,}458$-family base store whose modulus $m'$
+divides $\Lfour$, the CRT layer machinery computes the exact union over all $47{,}027$ layers of $L=61{,}616{,}126$
+cells in each class (locked receipt \texttt{20261207T214246\_final\_6class\_L4\_exact.json}). Table~\ref{tab:cola}
+reports the exact Column~A cell counts, distinct in-grid moduli included, and out-of-grid families excluded in every
+class. Across the six-class grid $6\Lfour$, Column~A covers exactly
+\begin{equation}
+13{,}336{,}154{,}490{,}768\ \text{of}\ 17{,}385{,}729{,}344{,}412\ \text{cells}
+\;=\; 76.7075\%\ \text{of}\ 6\Lfour\ \text{(exact, no sampling error).}
+\end{equation}
+(Adding exact per-prime CRT projection for single-prime moduli $840p$ with $43\le p\le 349$ on the uncovered residue
+yields a mean of $92.7797\%$ across the six classes, ranging from $90.9420\%$ to $93.9423\%$; see the same receipt.)
+This exactness comes with an explicit scope boundary: Column~A excludes $418$--$474$ out-of-grid families per class
+whose modulus carries a prime outside $\Lfour$. An early version of this work quoted in-grid counts as global, and a
+scope amendment was added rather than retracting them.
 
 \begin{table}[h]
 \centering
-\caption{Column B: cumulative all-store coverage at 401 locks, by residue class. Cell counts are estimates with
-Wilson 95\% intervals; they are not exact counts.}
-\label{tab:colb}
-\begin{tabular}{rrcrr}
+\caption{Column~A: exact in-grid union on the six-class grid $6\Lfour = 17{,}385{,}729{,}344{,}412$ cells
+(\texttt{20261207T214246\_final\_6class\_L4\_exact.json}). Includes only base-store families with $m'\mid\Lfour$;
+families carrying primes outside $\{2,11,13,17,19,23,29,31,37,41\}$ are listed as skipped.}
+\label{tab:cola}
+\begin{tabular}{rrrrr}
 \toprule
-Class & Samples & Cumulative gain (prop.) & CI (prop.) & Confirmed / absorbed \\
+Class $c$ & Exact covered cells (of $\Lfour$) & Exact \% of $\Lfour$ & In-grid moduli & Skipped families \\
 \midrule
-$1$ & 200{,}000 & $3.6330\%$ & $[3.5519\%, 3.7159\%]$ & $63\,/\,8$ \\
-$121$ & 200{,}000 & $3.5850\%$ & $[3.5044\%, 3.6674\%]$ & $61\,/\,3$ \\
-$169$ & 200{,}000 & $3.0060\%$ & $[2.9321\%, 3.0817\%]$ & $58\,/\,4$ \\
-$289$ & 200{,}000 & $3.1785\%$ & $[3.1025\%, 3.2563\%]$ & $61\,/\,11$ \\
-$361$ & 200{,}000 & $0.0000\%$ & $[0.0000\%, 0.0019\%]$ & $0\,/\,17$ \\
-$529$ & 200{,}000 & $2.1535\%$ & $[2.0908\%, 2.2180\%]$ & $56\,/\,10$ \\
+$1$   & $2{,}065{,}313{,}271{,}082$ & $71.2762\%$ & 53 & 418 \\
+$121$ & $2{,}237{,}060{,}945{,}236$ & $77.2034\%$ & 52 & 430 \\
+$169$ & $2{,}271{,}797{,}265{,}658$ & $78.4021\%$ & 54 & 454 \\
+$289$ & $2{,}301{,}207{,}786{,}130$ & $79.4171\%$ & 51 & 462 \\
+$361$ & $2{,}155{,}515{,}311{,}092$ & $74.3891\%$ & 54 & 430 \\
+$529$ & $2{,}305{,}259{,}911{,}570$ & $79.5570\%$ & 53 & 474 \\
 \midrule
-Total & --- & $15.556\%$ of $\Lfour$ & $[15.1817\%,\,15.9413\%]$ & $299\,/\,53$ \\
+Total ($6\Lfour$) & $13{,}336{,}154{,}490{,}768$ & $76.7075\%$ of $6\Lfour$ & 51--54 / class & 2{,}668 total \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The aggregate figure for the release is
+\paragraph{Column B, all-store estimate.} Against the full store of $81{,}458$ families (including moduli with primes
+up to $349$), we measure the marginal gain of the 352 receipt-audited locked families by deterministic Monte Carlo:
+$N=200{,}000$ independent uniform samples in $[0,\Lfour)$ per class ($1{,}200{,}000$ samples total), seed
+\texttt{20261210}, with per-class Wilson 95\% score intervals \cite{wilson1927}. Families whose interval includes zero
+are \emph{absorbed}: their full-store marginal is recorded as exactly $0$, not as a small positive number.
+
+\begin{table}[h]
+\centering
+\caption{Column~B: cumulative all-store marginal gain at 401 locks, by residue class
+(\texttt{full\_store\_ci\_audit\_v3.json}). Per-class intervals are 95\% Wilson intervals ($N=200{,}000$ per class).
+The six-class grid fraction is $\hat{p}_{\mathrm{grid}}=\frac{1}{6}\sum_c\hat{p}_c$ over $6\Lfour$ cells, with a
+stratified 95\% CI computed from $\mathrm{SE}_{\mathrm{grid}}=\frac{1}{6}\sqrt{\sum_c\hat{p}_c(1-\hat{p}_c)/N}$.}
+\label{tab:colb}
+\small
+\begin{tabular}{rrcrr}
+\toprule
+Class & Samples & Cum.\ gain $\hat{p}_c$ & 95\% CI & Conf.\ / abs. \\
+\midrule
+$1$   & 200{,}000 & $3.6330\%$ (of $\Lfour$) & $[3.5519\%,\, 3.7159\%]$ & $63\,/\,8$ \\
+$121$ & 200{,}000 & $3.5850\%$ (of $\Lfour$) & $[3.5044\%,\, 3.6674\%]$ & $61\,/\,3$ \\
+$169$ & 200{,}000 & $3.0060\%$ (of $\Lfour$) & $[2.9321\%,\, 3.0817\%]$ & $58\,/\,4$ \\
+$289$ & 200{,}000 & $3.1785\%$ (of $\Lfour$) & $[3.1025\%,\, 3.2563\%]$ & $61\,/\,11$ \\
+$361$ & 200{,}000 & $0.0000\%$ (of $\Lfour$) & $[0.0000\%,\, 0.0019\%]$ & $0\,/\,17$ \\
+$529$ & 200{,}000 & $2.1535\%$ (of $\Lfour$) & $[2.0908\%,\, 2.2180\%]$ & $56\,/\,10$ \\
+\midrule
+Grid ($6\Lfour$) & 1{,}200{,}000 & $2.5927\%$ of $6\Lfour$ & $[2.5643\%,\, 2.6210\%]$ (strat.\ CI) & $299\,/\,53$ \\
+Total cells & --- & $450{,}754{,}009{,}470$ ($15.5560\%$ of $1\cdot\Lfour$) & $[2.5303\%,\,2.6569\%]$ (union bd.) & $352$ audited \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because the six residue classes are sampled independently on $[0,\Lfour)$, the six-class grid has $6\Lfour$ cells,
+so the covered marginal fraction of the grid is $\hat{p}_{\mathrm{grid}} = \frac{1}{6}\sum_c \hat{p}_c = 2.5927\%$
+($\approx 2.593\%$), with standard error $\mathrm{SE}_{\mathrm{grid}} = \frac{1}{6}\sqrt{\sum_c \hat{p}_c(1-\hat{p}_c)/N}
+= 0.0145\%$. The aggregate Column~B estimate for the release is therefore
 \begin{equation}
-\boxed{\;450{,}754{,}009{,}470\ \text{cells} \;=\; 15.556\%\ \text{of}\ \Lfour,\quad 95\%\ \text{CI}\ [15.1817\%,\,15.9413\%]\;}
+\boxed{\;450{,}754{,}009{,}470\ \text{cells} \;=\; 2.5927\%\ \text{of}\ 6\Lfour,\quad
+\text{stratified 95\% CI}\ [2.5643\%,\,2.6210\%]\;}
 \end{equation}
-with $299$ statistically confirmed and $53$ absorbed families out of $352$ audited. Every cell of Table~\ref{tab:colb} is read directly from the released receipt, which remains authoritative.
+(in cells: $[445{,}826{,}193{,}780,\; 455{,}681{,}825{,}159]$), with $299$ statistically confirmed and $53$ absorbed
+families out of $352$ audited. For traceability to the released JSON receipt, the sum of per-class proportions
+$\sum_c \hat{p}_c = 15.5560\%$ is the total cell estimate divided by a \emph{single} class's $\Lfour$ (not a
+six-class coverage fraction), and the receipt's summed Wilson endpoints $[15.1817\%,\,15.9413\%]$ of $1\cdot\Lfour$
+($[2.5303\%,\,2.6569\%]$ of $6\Lfour$, or $[439{,}907{,}105{,}461,\; 461{,}917{,}524{,}684]$ cells) form a
+conservative union bound rather than a tight 95\% confidence interval.
 
 \paragraph{Diminishing returns and the park decision.} A family covers $1/m'$ of the block, so waves built on
-multiples of already-certified bases must have small gain. The measured per-wave total fell from
-$73{,}701{,}004{,}314$ to $3{,}984{,}229{,}642$ cells, an $18\times$ collapse, while every gate still passed. The
+multiples of already-certified bases must have small gain. Under Column~B all-store Monte Carlo estimation
+($N=200{,}000$ samples per class, seed \texttt{20261210}, across the five active classes excluding absorbed
+class~$361$), the per-wave estimated marginal gain fell from $73{,}701{,}004{,}314$ cells ($0.424\%$ of $6\Lfour$,
+177 accepted families in the $m'\in(250,1000]$ wave) to $3{,}984{,}229{,}642$ cells ($0.023\%$ of $6\Lfour$,
+29 accepted families in the top-20-multiples wave) --- an $18.5\times$ collapse while every gate still passed. The
 line was therefore parked with a verified closure entry rather than extended, and the $43$-layer sweep remains on
 permanent hold because its cost is $43\times$ its predecessor's for a gain bounded by the same law.
 
@@ -247,17 +343,22 @@ permanent hold because its cost is $43\times$ its predecessor's for a gain bound
 The same machinery is exercised on problems with independent, published answers, so that a pipeline failure cannot be
 mistaken for a mathematical discovery.
 
-\paragraph{Schur numbers.} $S(4)=44$: no $4$-colouring of $1,\dots,45$ is Schur-free. The unsatisfiability proof is
-emitted in DRAT and independently checked by \texttt{drat-trim} \cite{wetzler2014}, which returned exit code $0$ on
-the empty-clause derivation. $S(5)=160$ \cite{heule2018}: the release reproduces a $5$-colouring of $1,\dots,160$
-whose $6400$ triples are checked by the locked auditor, and kernel-checks the corresponding statement in Lean~4.36.0
-with no errors, no \texttt{sorry} and no axioms. Both are exact: they certify the published values.
+\paragraph{Schur numbers.} For $S(4)=44$, no $4$-colouring of $1,\dots,45$ is Schur-free: the unsatisfiability proof
+is emitted in DRAT and independently checked by \texttt{drat-trim} \cite{wetzler2014}, returning exit code $0$ on the
+empty-clause derivation (establishing $S(4)\le 44$). For $S(5)=160$, the release kernel-checks a fixed $5$-colouring
+witness of $1,\dots,160$ in \texttt{M02\_Schur\_max.lean} (theorem \texttt{schur\_160}, Lean~4.36.0, 0 errors,
+0 \texttt{sorry}, 0 axioms; its $6{,}400$ monochromatic-triple checks are also verified by the locked
+\texttt{audit\_schur.py}). This kernel proof establishes the \textbf{lower bound $S(5)\ge 160$ only}. The matching
+upper bound $S(5)\le 160$ (that every $5$-colouring of $1,\dots,161$ contains a monochromatic solution of $a+b=c$) is
+Heule's published SAT/DRAT unsatisfiability result \cite{heule2018}, which this release cites rather than reproduces
+in the Lean kernel.
 
 \paragraph{Equal-mass three-body orbits.} Eleven distinct planar periodic orbits of the equal-mass three-body problem
-(the figure-eight and its relatives \cite{chenciner2000,suvakov2013}) are certified at 30-digit working precision,
-with closure (the sup-norm mismatch after one period) between $7.67\times10^{-16}$ and $4.61\times10^{-13}$. The
-receipts record the closure of the 30-digit propagation; they do not carry a separate energy-drift field, and we do
-not quote one.
+(the figure-eight and its relatives \cite{chenciner2000,suvakov2013}) are verified numerically at 30-digit working
+precision to closure (sup-norm mismatch after one period) $\le 4.61\times 10^{-13}$ (range $7.67\times 10^{-16}$ to
+$4.61\times 10^{-13}$). These are numerical integration verifications, not interval-arithmetic computer-assisted
+existence proofs; the receipts record the closure of the 30-digit propagation and do not carry a separate energy-drift
+field, so we do not quote one.
 
 \section{Negative and inconclusive diagnostics}
 \label{sec:negative}
@@ -269,18 +370,20 @@ distinct formulations: a collocation--shooting hybrid; a collocation-preconditio
 spectral periodic BVP; a weighted global $L^2$ gauge sweep; the averaged Maupertuis action; the exact Maupertuis
 action $2\int\sqrt{(E-U)K}\,ds$; geometric-mean Maupertuis with gradient descent; and geometric-mean Maupertuis with
 a constrained Newton root. Every one is recorded as INCONCLUSIVE. Zero initial-condition files were written and zero
-orbits were certified, because the gate requires closure, $\Delta E$ and $\Delta L$ all below $10^{-12}$ with a sane
+orbits were verified, because the gate requires closure, $\Delta E$ and $\Delta L$ all below $10^{-12}$ with a sane
 period under the locked 30-digit verifier.
 
 \subsection{Why the Newton formulation is the informative one}
 
 Two structural facts close the variational line, and both are exact rather than empirical.
 
-\begin{proposition}[Unbounded below with an external energy]
-Let $K$ be the kinetic and $U$ the (homogeneous, negative) potential energy, and fix $E$ from a known solution. Under
-the scaling $q\mapsto\lambda q$ one has $\bar K\mapsto\lambda^2\bar K$ and $\bar D=E-\bar U/\lambda\to+\infty$, so the
-geometric-mean functional $J(\lambda q)=2\sqrt{\lambda^2\bar K\,(E+|\bar U|/\lambda)}\to0$ as $\lambda\to0^{+}$.
-The infimum is attained by a collapsed loop, so any descent method must run there.
+\begin{proposition}[Degenerate infimum with an external energy]
+Let $K$ be the kinetic and $U$ the (homogeneous, negative) potential energy, and fix $E$ from a known solution. Since
+$J\ge 0$ and under the scaling $q\mapsto\lambda q$ one has $\bar K\mapsto\lambda^2\bar K$ and
+$\bar D=E-\bar U/\lambda\to+\infty$, the geometric-mean functional satisfies
+$J(\lambda q)=2\sqrt{\lambda^2\bar K\,(E+|\bar U|/\lambda)}\to 0$ as $\lambda\to 0^{+}$.
+Thus $\inf J = 0$, approached along collapsing loops as $\lambda\to 0^{+}$ (not attained by any admissible loop), so
+any unconstrained descent method collapses toward zero scale.
 \end{proposition}
 
 Descent duly did: recovered periods of $1.5\times10^{-5}$ to $5.5\times10^{-3}$ against a seed period of $6.328$, with
@@ -351,7 +454,7 @@ $ bash scripts/verify_all_401.sh
   PASS                  : 401
   FAIL                  : 0
 [2/3] Lean kernel compile of every certificate
-  certificates compiled : 355
+  lean files compiled   : 355 (354 Erdos-Straus family + 1 Schur S(5)>=160 witness)
   PASS                  : 355
   FAIL                  : 0
 [3/3] Sorry / axiom audit
@@ -366,10 +469,12 @@ trust. Every artefact is the output of deterministic local computation, and none
 model: a reader needs only Python~3 and the pinned Lean toolchain.
 
 \paragraph{What a reader should check first.} In our experience the three claims most likely to be wrong in work of
-this kind are (i) a percentage quoted without its scope, (ii) a certificate count that includes non-certificates, and
-(iii) an optimiser residual presented as an orbit. The release is structured so that each can be checked in under a
-minute: scope labels are in the receipts and the amendment; the manifest separates Lean files from other locked
-artefacts (355 of 401); and the orbit gate requires the verifier's closure, not the optimiser's residual.
+this kind are (i) a percentage quoted without its scope or grid denominator, (ii) a certificate count that mixes
+unrelated Lean files, and (iii) an optimiser residual presented as an orbit. The release is structured so that each
+can be checked in under a minute: scope labels are in the receipts and the amendment; the verification script
+separates the 354 Erd\H{o}s--Straus polynomial-family certificates from the 1 Schur $S(5)\ge 160$ witness file inside
+the 355 compiled Lean files (355 of 401 locked artefacts); and the orbit gate requires the verifier's closure, not the
+optimiser's residual.
 
 \appendix
 
@@ -388,19 +493,22 @@ with a new digest, and the historical entry remains verifiable because its artef
 
 \begin{table}[h]
 \centering
-\caption{Dual-scope ledger summary. Column A is exact inside its scope; Column B is a Monte Carlo estimate. The two
+\caption{Dual-scope ledger summary on the six-class grid $6\Lfour = 17{,}385{,}729{,}344{,}412$ cells. Column~A is
+exact inside its in-grid scope; Column~B is a Monte Carlo estimate against the full $81{,}458$-family store. The two
 are never added, multiplied, or substituted for one another.}
 \label{tab:ledger}
-\begin{tabular}{lll}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.3cm}}
 \toprule
-Property & Column A (in-grid exact) & Column B (all-store 95\% CI) \\
+Property & Column A (in-grid exact) & Column B (all-store Monte Carlo) \\
 \midrule
-Scope & moduli dividing $\Lfour$ & all $81{,}458$ store families \\
-Method & CRT layer enumeration & $N=200{,}000$ samples per class, seed \texttt{20261210} \\
-Uncertainty & none (exact) & Wilson score interval \\
-Aggregate & exact block counts & $450{,}754{,}009{,}470$ cells, $15.556\%$ of $\Lfour$ \\
-Interval & --- & $[15.1817\%,\,15.9413\%]$ \\
-Family status & in-grid / unmeasurable & $299$ confirmed, $53$ absorbed, $352$ audited \\
+Scope & base-store families with $m'\mid\Lfour$ & all $81{,}458$ store families ($p\le 349$) \\
+Grid & $6\Lfour = 17{,}385{,}729{,}344{,}412$ cells & $6\Lfour = 17{,}385{,}729{,}344{,}412$ cells \\
+Method & exact union over $47{,}027$ CRT layers & $N=200{,}000$/class ($1{,}200{,}000$ total), seed \texttt{20261210} \\
+Uncertainty & none (exact) & stratified 95\% CI (per-class Wilson intervals) \\
+Aggregate & $13{,}336{,}154{,}490{,}768$ cells ($76.7075\%$ of $6\Lfour$) & $450{,}754{,}009{,}470$ cells ($2.5927\%$ of $6\Lfour$) \\
+Interval & --- & $[2.5643\%,\,2.6210\%]$ strat.\ CI ($[2.5303\%,\,2.6569\%]$ union) \\
+Family status & 51--54 moduli/class; 2{,}668 out-of-grid skipped & $299$ confirmed, $53$ absorbed, $352$ audited \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -416,7 +524,7 @@ receipts rather than edited out.
 
 \begin{table}[h]
 \centering
-\caption{Measured three-body formulations for the unequal-mass continuation. No entry certifies an orbit.}
+\caption{Measured three-body formulations for the unequal-mass continuation. No entry verifies an orbit.}
 \label{tab:formulations}
 \small
 \begin{tabular}{r>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{9.2cm}}
@@ -428,7 +536,7 @@ receipts rather than edited out.
 3 & Anchor-free spectral periodic BVP & Finite-difference gate passes, but the system is ill conditioned ($\mathrm{cond}=7.3\times10^{16}$ to $6.7\times10^{17}$), $T$ pins to $T_{\text{seed}}/2$; no closed loop. \\
 4 & Weighted global $L^2$ gauge sweep & No weight rescues the formulation: $\mathrm{cond}$ stays $4.1\times10^{16}$ to $10^{18}$ and the residual never beats $8.95\times10^{-4}$. \\
 5 & Averaged Maupertuis $2\sqrt{\bar K(E-\bar U)}$ & Wrong functional: returns $T=2363.57$ from a seed at $6.246$. \\
-6 & Exact Maupertuis $2\int\sqrt{(E-U)K}\,ds$ & Gradient verified to $1.3\times10^{-9}$ median, but the functional is unbounded below with an external $E$. \\
+6 & Exact Maupertuis $2\int\sqrt{(E-U)K}\,ds$ & Gradient verified to $1.3\times10^{-9}$ median, but the functional has a degenerate infimum ($\inf J = 0$ along collapsing loops) with an external $E$. \\
 7 & Geometric-mean Maupertuis, descent & Collapse: recovered period $1.5\times10^{-5}$ to $5.5\times10^{-3}$, closures $1.5$ to $1.95\times10^{2}$. \\
 8 & Geometric-mean Maupertuis, constrained Newton & Residual $1.2\times10^{-12}$ with $\scalemu\neq0$ and inactive symmetry multipliers; off-shell branch, closure $0.30$ to $1.78$. \\
 \bottomrule

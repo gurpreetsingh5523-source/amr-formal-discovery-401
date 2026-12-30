@@ -13,15 +13,16 @@ tree whose SHA-256 digest is pinned in `manifests/AMR_PHASE0_INVENTORY.json`, an
 Lean 4.36.0 proof that compiles with the core library only: no Mathlib, no `sorry`, no custom axioms.
 
 Author: **Gurpreet Singh Dhillon** (NamToonStudio). The release was produced by an autonomous research loop that was required to record negative and inconclusive
-results with the same discipline as positive ones. It contains 401 locked artifacts (355 of them Lean certificates),
-a dual-scope coverage ledger for the Erdos-Straus conjecture, DRAT-verified Schur numbers, and eleven equal-mass
-three-body periodic orbits certified at 30-digit working precision.
+results with the same discipline as positive ones. It contains 401 locked artifacts (355 standalone Lean 4.36.0 files:
+354 Erdos-Straus polynomial-family certificates plus 1 Schur `S(5) >= 160` witness file), a dual-scope coverage ledger
+for the Erdos-Straus conjecture, DRAT-verified `S(4) <= 44` unsatisfiability, and eleven equal-mass three-body
+periodic orbits verified numerically at 30-digit working precision to closure `<= 4.61e-13`.
 
 ## Verification status of this exact tree
 
 ```
 [1/3] SHA-256 integrity of the locked manifest   artifacts 401, PASS 401, FAIL 0
-[2/3] Lean kernel compile of every certificate   compiled 355, PASS 355, FAIL 0
+[2/3] Lean kernel compile of every certificate   compiled 355 (354 Erdos-Straus family + 1 Schur S(5)>=160 witness), PASS 355, FAIL 0
 [3/3] Sorry / axiom audit                        scanned 355, clean 355, flagged 0
 wall clock 82 s -> RESULT: PASS
 ```
@@ -32,15 +33,15 @@ Reproduce it with `bash scripts/verify_all_401.sh` (see below). The full log of 
 
 | Area | Statement | Evidence class | Path |
 |---|---|---|---|
-| Erdos-Straus families | 355 standalone Lean 4.36.0 certificates, 0 errors, 0 sorry, 0 axioms | exact kernel proof | `lean/AMR_Certificates/` |
-| Locked artifact set | 401 artifacts, 401 distinct SHA-256 digests, 0 mismatches | integrity check | `manifests/AMR_PHASE0_INVENTORY.json` |
-| Coverage, in-grid (Column A) | exact counts, valid only for moduli dividing `L4 = 2,897,621,557,402` | exact, scoped | `benchmarks/results/full_store_ci_audit_v3.json` |
-| Coverage, all-store (Column B) | 450,754,009,470 cells = 15.556% of `L4`, 95% Wilson CI [15.1817%, 15.9413%] | Monte Carlo estimate | same receipt |
-| Family ledger | 299 statistically confirmed + 53 absorbed, 352 audited families | estimate with explicit zeros | same receipt |
-| Schur `S(4) = 44` | no 4-colouring of `1..45` is Schur-free; DRAT proof accepted by `drat-trim` (exit 0) | exact unsat proof | locked receipt in the manifest |
-| Schur `S(5) = 160` | 5-colouring of `1..160`, 6400 triples audited, kernel-checked in Lean 4.36.0 | exact kernel proof | locked receipt in the manifest |
-| Three-body orbits | 11 distinct equal-mass planar periodic orbits, dps 30, closure 7.67e-16 ... 4.61e-13 | 30-digit numerical certificate | locked receipts in the manifest |
-| Benchmarks | R5 hypothesis acceptance 0/100 -> 100/100; R6 key-first arm 9 verified vs 7 verified | controlled comparison | `benchmarks/results/` |
+| Erdos-Straus families | 354 standalone Lean 4.36.0 polynomial-family certificates (349 wave-gain + 5 early R6 single-family), 0 errors, 0 sorry, 0 axioms | exact kernel proof | `lean/AMR_Certificates/` |
+| Locked artifact set | 401 artifacts (355 Lean files: 354 ES + 1 Schur witness), 401 distinct SHA-256 digests, 0 mismatches | integrity check | `manifests/AMR_PHASE0_INVENTORY.json` |
+| Coverage, in-grid (Column A) | 13,336,154,490,768 of 6*L4 = 17,385,729,344,412 cells (76.7075% exact), valid only for base-store moduli dividing `L4 = 2,897,621,557,402` | exact, scoped | `locked_artifacts/M-01_erdos_straus/evidence/20261207T214246_final_6class_L4_exact.json` |
+| Coverage, all-store (Column B) | 450,754,009,470 cells = 2.5927% of `6*L4`, stratified 95% CI [2.5643%, 2.6210%] (conservative union bound [2.5303%, 2.6569%]; 15.5560% of 1*L4) | Monte Carlo estimate | `benchmarks/results/full_store_ci_audit_v3.json` |
+| Family ledger | 299 statistically confirmed + 53 absorbed, 352 receipt-audited families | estimate with explicit zeros | same receipt |
+| Schur `S(4) <= 44` | no 4-colouring of `1..45` is Schur-free; DRAT proof accepted by `drat-trim` (exit 0) | exact unsat proof | locked receipt in the manifest |
+| Schur `S(5) >= 160` | 5-colouring witness of `1..160` (`M02_Schur_max.lean`), 6400 triples audited, kernel-checked in Lean 4.36.0; upper bound `S(5) <= 160` cites Heule (2018) | exact lower-bound kernel proof | `lean/AMR_Certificates/M02_Schur_max.lean` |
+| Three-body orbits | 11 distinct equal-mass planar periodic orbits verified numerically at dps 30 to closure 7.67e-16 ... 4.61e-13 (not interval-arithmetic existence proofs) | 30-digit numerical verification | locked receipts in the manifest |
+| Benchmarks | R5 hypothesis acceptance 0/100 -> 100/100; R6 key-first arm 9 verified distinct moduli vs 7 verified | controlled comparison | `benchmarks/results/` |
 
 The two coverage columns are never mixed. Column A is exact but only inside the accepted in-grid family set;
 Column B is a Monte Carlo estimate over all 81,458 store families with `N = 200,000` samples per class and seed
